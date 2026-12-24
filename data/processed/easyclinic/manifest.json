@@ -1,0 +1,8 @@
+{
+  "dataset": "easyclinic",
+  "num_requirements": 30,
+  "num_tests": 63,
+  "total_pairs": 1890,
+  "num_gold_links": 63,
+  "positive_rate_pct": 3.33
+}

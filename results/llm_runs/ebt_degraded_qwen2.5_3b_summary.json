@@ -1,0 +1,109 @@
+{
+  "model": "qwen2.5:3b",
+  "total_pairs": 51,
+  "original_positive_verdicts": {
+    "FULL": 3,
+    "PARTIAL": 48,
+    "NONE": 0,
+    "INVALID": 0
+  },
+  "degraded_verdicts": {
+    "FULL": 3,
+    "PARTIAL": 47,
+    "NONE": 1,
+    "INVALID": 0
+  },
+  "degraded_partial_or_none_rate": 0.9412,
+  "degraded_partial_exact_rate": 0.9216,
+  "degraded_with_gaps_rate": 0.902,
+  "samples": [
+    {
+      "requirement_id": "120",
+      "test_id": "154",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary and error handling for decomposing requirements not tested."
+      ]
+    },
+    {
+      "requirement_id": "119",
+      "test_id": "152",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary error handling for invalid events not verified."
+      ]
+    },
+    {
+      "requirement_id": "115",
+      "test_id": "151",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary and error handling for user input validation not tested."
+      ]
+    },
+    {
+      "requirement_id": "110",
+      "test_id": "148",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary error handling for missed events not tested."
+      ]
+    },
+    {
+      "requirement_id": "105",
+      "test_id": "141",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": []
+    },
+    {
+      "requirement_id": "136",
+      "test_id": "162",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Error handling for missing or invalid subscribers not tested."
+      ]
+    },
+    {
+      "requirement_id": "120",
+      "test_id": "155",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary error handling for user actions not fully verified."
+      ]
+    },
+    {
+      "requirement_id": "108",
+      "test_id": "146",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary error handling for invalid input not tested."
+      ]
+    },
+    {
+      "requirement_id": "120",
+      "test_id": "158",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary error handling for invalid requirements not tested."
+      ]
+    },
+    {
+      "requirement_id": "113",
+      "test_id": "149",
+      "original_verdict": "PARTIAL",
+      "degraded_verdict": "PARTIAL",
+      "degraded_gaps": [
+        "Boundary error handling for non-speculative events not tested."
+      ]
+    }
+  ]
+}

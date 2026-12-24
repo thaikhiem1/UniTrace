@@ -1,0 +1,36 @@
+{
+  "tag": "unitrace_ebt_qwen2.5_3b_T1_T4_full_minilm_k6_constrained_s42",
+  "dataset": "ebt",
+  "model": "qwen2.5:3b",
+  "ablation": "T1_T4_full",
+  "retriever": "minilm",
+  "top_k": 6,
+  "num_pairs_evaluated": 72,
+  "constrained_json": true,
+  "seed": 42,
+  "link_metrics": {
+    "tp": 14,
+    "fp": 56,
+    "fn": 0,
+    "precision": 0.2,
+    "recall": 1.0,
+    "f1": 0.3333,
+    "f2": 0.5556,
+    "mlr": 0.0
+  },
+  "head_agreement": 1.0,
+  "operational": {
+    "fasr": 1.0,
+    "cost_1k": 0.0,
+    "cost_eff": 0.0,
+    "avg_latency_ms": 19525.52
+  },
+  "verdict_counts": {
+    "FULL": 3,
+    "PARTIAL": 67,
+    "NONE": 2
+  },
+  "hitl_triage_count": 0,
+  "gaps_flagged_count": 67,
+  "fallbacks_count": 0
+}

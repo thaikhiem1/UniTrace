@@ -1,0 +1,41 @@
+{"id":"100","title":"","text":"Requirements shall be managed in a 3rd party requirements management tool such as DOORS.","domain":"ebt","metadata":{}}
+{"id":"101","title":"","text":"Non-requirement artifacts shall be managed in 3rd party tools such as Rational Rose or Clear case","domain":"ebt","metadata":{}}
+{"id":"102","title":"","text":"Only registered subscribers shall be allowed to establish traces.","domain":"ebt","metadata":{}}
+{"id":"103","title":"","text":"A user shall register as a subscriber.","domain":"ebt","metadata":{}}
+{"id":"104","title":"","text":"On registration a subscriber shall register itself under the control of a subscribermanager","domain":"ebt","metadata":{}}
+{"id":"105","title":"","text":"The user shall establish traces between requirements and other types of artifacts by establishing a subscription from an artifact to the relevant requirement","domain":"ebt","metadata":{}}
+{"id":"106","title":"","text":"Each artifact shall be placed under the control of a subscribermanager","domain":"ebt","metadata":{}}
+{"id":"107","title":"","text":"The user shall be able to delete subscriptions.","domain":"ebt","metadata":{}}
+{"id":"108","title":"","text":"A subscribermanager shall register itself with the eventserver so that it may receive relevant event messages.","domain":"ebt","metadata":{}}
+{"id":"109","title":"","text":"If the subscribermanager is online; the push model shall be used to send it event notifications in real time.","domain":"ebt","metadata":{}}
+{"id":"110","title":"","text":"Whenever the subscribermanager first comes on line; it shall implement the pull model to retrieve outstanding event messages from the eventserver.","domain":"ebt","metadata":{}}
+{"id":"111","title":"","text":"A subscribermanager shall receive event notifications on behalf of the artifacts that it manages.","domain":"ebt","metadata":{}}
+{"id":"112","title":"","text":"A subscribermanager shall manage traces for one or more artifacts.","domain":"ebt","metadata":{}}
+{"id":"113","title":"","text":"On receipt of an event message; the subscribermanager shall differentiate between speculative and evolutionary events.","domain":"ebt","metadata":{}}
+{"id":"114","title":"","text":"The subscribermanager shall store information for evolutionary events in an eventlog.","domain":"ebt","metadata":{}}
+{"id":"115","title":"","text":"The user shall be able to construct speculative queries using a GUI.","domain":"ebt","metadata":{}}
+{"id":"116","title":"","text":"The subscribermanager shall immediately process speculative events.","domain":"ebt","metadata":{}}
+{"id":"117","title":"","text":"The subscribermanager shall re execute the model using the speculative values.","domain":"ebt","metadata":{}}
+{"id":"118","title":"","text":"The subscribermanager shall report results indicating whether the speculative change negatively impacts other requirements and constraints.","domain":"ebt","metadata":{}}
+{"id":"119","title":"","text":"The subscribermanager shall restore the executable model to its prior state.","domain":"ebt","metadata":{}}
+{"id":"120","title":"","text":"The prototype system shall utilize a driver to trigger events.","domain":"ebt","metadata":{}}
+{"id":"121","title":"","text":"Event types shall include adding new requirements.","domain":"ebt","metadata":{}}
+{"id":"122","title":"","text":"Event types shall include decomposing one requirement into two or more requirements.","domain":"ebt","metadata":{}}
+{"id":"123","title":"","text":"Event types shall include refining one requirement by adding an additional requirement to the existing one.","domain":"ebt","metadata":{}}
+{"id":"124","title":"","text":"Event types shall include modifying a requirement.","domain":"ebt","metadata":{}}
+{"id":"125","title":"","text":"Event types shall include deleting a requirement.","domain":"ebt","metadata":{}}
+{"id":"126","title":"","text":"Event types shall include merging requirements.","domain":"ebt","metadata":{}}
+{"id":"127","title":"","text":"The eventserver shall receive event messages when a requirement changes.","domain":"ebt","metadata":{}}
+{"id":"128","title":"","text":"On receipt of an event message the eventserver shall record the event in an eventlog.","domain":"ebt","metadata":{}}
+{"id":"129","title":"","text":"On receipt of an event; the eventserver shall identify all relevant subscribers for the event.","domain":"ebt","metadata":{}}
+{"id":"130","title":"","text":"The eventserver shall differentiate between evolutionary and speculative events.","domain":"ebt","metadata":{}}
+{"id":"131","title":"","text":"When an evolutionary event occurs; the eventserver shall notify subscribers of the event.","domain":"ebt","metadata":{}}
+{"id":"132","title":"","text":"For speculative events; the eventserver shall construct a composite event message.","domain":"ebt","metadata":{}}
+{"id":"133","title":"","text":"The eventserver shall identify all related requirements and constraints for each impacted executable model.","domain":"ebt","metadata":{}}
+{"id":"134","title":"","text":"The eventserver shall retrieve quantitative values related to these additional requirements and constraints through querying the requirements management tool.","domain":"ebt","metadata":{}}
+{"id":"135","title":"","text":"The eventserver shall create a composite speculative message which includes the speculative event plus all related requirements and constraint values for each impacted model.","domain":"ebt","metadata":{}}
+{"id":"136","title":"","text":"The eventserver shall send the customized message to each impacted executable model.","domain":"ebt","metadata":{}}
+{"id":"137","title":"","text":"The user shall view all evolutionary events received for a specific artifact in the order in which they were received.","domain":"ebt","metadata":{}}
+{"id":"138","title":"","text":"The user shall update related artifacts according to the information contained in the event messages.","domain":"ebt","metadata":{}}
+{"id":"139","title":"","text":"The user shall eliminate unnecessary traces that were temporarily constructed by the eventserver during initial event processing.","domain":"ebt","metadata":{}}
+{"id":"140","title":"","text":"The notification processing system shall automatically eliminate any events that are not longer valid as a result of the user eliminating temporary traces.","domain":"ebt","metadata":{}}

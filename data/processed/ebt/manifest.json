@@ -1,0 +1,8 @@
+{
+  "dataset": "ebt",
+  "num_requirements": 41,
+  "num_tests": 25,
+  "total_pairs": 1025,
+  "num_gold_links": 51,
+  "positive_rate_pct": 4.98
+}

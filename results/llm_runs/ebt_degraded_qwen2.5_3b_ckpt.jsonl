@@ -1,0 +1,51 @@
+{"requirement_id": "120", "test_id": "154", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary and error handling for decomposing requirements not tested."]}
+{"requirement_id": "119", "test_id": "152", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid events not verified."]}
+{"requirement_id": "115", "test_id": "151", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary and error handling for user input validation not tested."]}
+{"requirement_id": "110", "test_id": "148", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for missed events not tested."]}
+{"requirement_id": "105", "test_id": "141", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": []}
+{"requirement_id": "136", "test_id": "162", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Error handling for missing or invalid subscribers not tested."]}
+{"requirement_id": "120", "test_id": "155", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for user actions not fully verified."]}
+{"requirement_id": "108", "test_id": "146", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid input not tested."]}
+{"requirement_id": "120", "test_id": "158", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid requirements not tested."]}
+{"requirement_id": "113", "test_id": "149", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for non-speculative events not tested."]}
+{"requirement_id": "122", "test_id": "154", "original_verdict": "PARTIAL", "degraded_verdict": "FULL", "degraded_gaps": []}
+{"requirement_id": "117", "test_id": "152", "original_verdict": "FULL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for non-speculative events not tested."]}
+{"requirement_id": "111", "test_id": "149", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid or duplicate event notifications not tested."]}
+{"requirement_id": "104", "test_id": "144", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid registration attempts not tested."]}
+{"requirement_id": "130", "test_id": "159", "original_verdict": "FULL", "degraded_verdict": "FULL", "degraded_gaps": []}
+{"requirement_id": "129", "test_id": "160", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Error handling for missing or invalid event messages not tested."]}
+{"requirement_id": "109", "test_id": "147", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Error handling for offline or non-responding subscriber managers not verified."]}
+{"requirement_id": "120", "test_id": "153", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for new requirement addition not tested."]}
+{"requirement_id": "126", "test_id": "158", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Error handling for requirements that do not exist or are not defined."]}
+{"requirement_id": "102", "test_id": "141", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Error handling for unregistered subscribers not tested."]}
+{"requirement_id": "134", "test_id": "162", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary/error handling for non-speculative events not tested."]}
+{"requirement_id": "114", "test_id": "149", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for duplicate event log entries not tested."]}
+{"requirement_id": "124", "test_id": "156", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for non-existent requirements not tested."]}
+{"requirement_id": "139", "test_id": "165", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Error handling for invalid or unexpected event messages not tested."]}
+{"requirement_id": "132", "test_id": "162", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid or missing subscribers not tested."]}
+{"requirement_id": "121", "test_id": "153", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for adding new requirement not tested."]}
+{"requirement_id": "120", "test_id": "157", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for non-existent requirements not tested."]}
+{"requirement_id": "116", "test_id": "152", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid speculative events not tested."]}
+{"requirement_id": "118", "test_id": "152", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid speculative event messages not tested."]}
+{"requirement_id": "133", "test_id": "162", "original_verdict": "FULL", "degraded_verdict": "FULL", "degraded_gaps": []}
+{"requirement_id": "137", "test_id": "163", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for fewer than 3 events not tested."]}
+{"requirement_id": "127", "test_id": "159", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for malformed or unexpected event messages."]}
+{"requirement_id": "123", "test_id": "155", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid requirement inputs not tested."]}
+{"requirement_id": "135", "test_id": "162", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for message creation and propagation not explicitly tested."]}
+{"requirement_id": "111", "test_id": "150", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid event notifications not tested."]}
+{"requirement_id": "140", "test_id": "165", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid user actions not tested."]}
+{"requirement_id": "138", "test_id": "165", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["No testing for boundary conditions with multiple artifacts or incomplete event messages."]}
+{"requirement_id": "104", "test_id": "143", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid subscriber or manager not tested."]}
+{"requirement_id": "120", "test_id": "156", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for requirement modification not tested."]}
+{"requirement_id": "128", "test_id": "159", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for missing or malformed event details not tested."]}
+{"requirement_id": "105", "test_id": "142", "original_verdict": "PARTIAL", "degraded_verdict": "NONE", "degraded_gaps": []}
+{"requirement_id": "125", "test_id": "157", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for non-existent requirements not tested."]}
+{"requirement_id": "106", "test_id": "143", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid subscriber or subscriber manager not tested."]}
+{"requirement_id": "107", "test_id": "145", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Error handling for non-existent subscription not tested"]}
+{"requirement_id": "112", "test_id": "143", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary checks for invalid subscriber and subscriber manager not tested."]}
+{"requirement_id": "112", "test_id": "144", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for registration failure not tested."]}
+{"requirement_id": "113", "test_id": "150", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary handling for non-registered subscribers not tested."]}
+{"requirement_id": "137", "test_id": "164", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for incorrect order processing not tested."]}
+{"requirement_id": "103", "test_id": "143", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary error handling for invalid subscriber registration."]}
+{"requirement_id": "106", "test_id": "144", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Subscriber registration success path not tested."]}
+{"requirement_id": "131", "test_id": "161", "original_verdict": "PARTIAL", "degraded_verdict": "PARTIAL", "degraded_gaps": ["Boundary conditions for large subscriber lists not tested.", "Error handling for missing or invalid subscribers not verified."]}

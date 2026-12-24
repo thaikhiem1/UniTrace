@@ -1,0 +1,36 @@
+{
+  "tag": "unitrace_libest_qwen2.5_1.5b_T1_T4_full_minilm_k8_constrained_s42",
+  "dataset": "libest",
+  "model": "qwen2.5:1.5b",
+  "ablation": "T1_T4_full",
+  "retriever": "minilm",
+  "top_k": 8,
+  "num_pairs_evaluated": 80,
+  "constrained_json": true,
+  "seed": 42,
+  "link_metrics": {
+    "tp": 11,
+    "fp": 56,
+    "fn": 14,
+    "precision": 0.1642,
+    "recall": 0.44,
+    "f1": 0.2391,
+    "f2": 0.3293,
+    "mlr": 0.56
+  },
+  "head_agreement": 1.0,
+  "operational": {
+    "fasr": 1.0,
+    "cost_1k": 0.0,
+    "cost_eff": 0.0,
+    "avg_latency_ms": 13007.81
+  },
+  "verdict_counts": {
+    "FULL": 61,
+    "PARTIAL": 6,
+    "NONE": 13
+  },
+  "hitl_triage_count": 0,
+  "gaps_flagged_count": 8,
+  "fallbacks_count": 0
+}

@@ -1,0 +1,8 @@
+{
+  "dataset": "libest",
+  "num_requirements": 52,
+  "num_tests": 21,
+  "total_pairs": 1092,
+  "num_gold_links": 352,
+  "positive_rate_pct": 32.23
+}

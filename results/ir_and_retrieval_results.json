@@ -1,0 +1,545 @@
+{
+  "datasets": [
+    {
+      "dataset": "ebt",
+      "num_requirements": 41,
+      "num_tests": 25,
+      "total_pairs": 1025,
+      "num_gold_links": 51,
+      "positive_rate_pct": 4.98
+    },
+    {
+      "dataset": "easyclinic",
+      "num_requirements": 30,
+      "num_tests": 63,
+      "total_pairs": 1890,
+      "num_gold_links": 63,
+      "positive_rate_pct": 3.33
+    },
+    {
+      "dataset": "libest",
+      "num_requirements": 52,
+      "num_tests": 21,
+      "total_pairs": 1092,
+      "num_gold_links": 352,
+      "positive_rate_pct": 32.23
+    }
+  ],
+  "recall_at_k": [
+    {
+      "dataset": "ebt",
+      "retriever": "BM25",
+      "k": 5,
+      "recall_at_k": 0.6471,
+      "covered_gold": 33,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "BM25",
+      "k": 10,
+      "recall_at_k": 0.7451,
+      "covered_gold": 38,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "BM25",
+      "k": 15,
+      "recall_at_k": 0.8824,
+      "covered_gold": 45,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "BM25",
+      "k": 20,
+      "recall_at_k": 0.9608,
+      "covered_gold": 49,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-TF-IDF",
+      "k": 5,
+      "recall_at_k": 0.6078,
+      "covered_gold": 31,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-TF-IDF",
+      "k": 10,
+      "recall_at_k": 0.7843,
+      "covered_gold": 40,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-TF-IDF",
+      "k": 15,
+      "recall_at_k": 0.8824,
+      "covered_gold": 45,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-TF-IDF",
+      "k": 20,
+      "recall_at_k": 0.9608,
+      "covered_gold": 49,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-LSI",
+      "k": 5,
+      "recall_at_k": 0.6078,
+      "covered_gold": 31,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-LSI",
+      "k": 10,
+      "recall_at_k": 0.8039,
+      "covered_gold": 41,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-LSI",
+      "k": 15,
+      "recall_at_k": 0.902,
+      "covered_gold": 46,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "VSM-LSI",
+      "k": 20,
+      "recall_at_k": 0.9608,
+      "covered_gold": 49,
+      "total_gold": 51
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "BM25",
+      "k": 5,
+      "recall_at_k": 0.1905,
+      "covered_gold": 12,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "BM25",
+      "k": 10,
+      "recall_at_k": 0.2857,
+      "covered_gold": 18,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "BM25",
+      "k": 15,
+      "recall_at_k": 0.3651,
+      "covered_gold": 23,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "BM25",
+      "k": 20,
+      "recall_at_k": 0.381,
+      "covered_gold": 24,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-TF-IDF",
+      "k": 5,
+      "recall_at_k": 0.1587,
+      "covered_gold": 10,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-TF-IDF",
+      "k": 10,
+      "recall_at_k": 0.254,
+      "covered_gold": 16,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-TF-IDF",
+      "k": 15,
+      "recall_at_k": 0.4286,
+      "covered_gold": 27,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-TF-IDF",
+      "k": 20,
+      "recall_at_k": 0.5238,
+      "covered_gold": 33,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-LSI",
+      "k": 5,
+      "recall_at_k": 0.1587,
+      "covered_gold": 10,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-LSI",
+      "k": 10,
+      "recall_at_k": 0.254,
+      "covered_gold": 16,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-LSI",
+      "k": 15,
+      "recall_at_k": 0.4286,
+      "covered_gold": 27,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "VSM-LSI",
+      "k": 20,
+      "recall_at_k": 0.5238,
+      "covered_gold": 33,
+      "total_gold": 63
+    },
+    {
+      "dataset": "libest",
+      "retriever": "BM25",
+      "k": 5,
+      "recall_at_k": 0.2358,
+      "covered_gold": 83,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "BM25",
+      "k": 10,
+      "recall_at_k": 0.5057,
+      "covered_gold": 178,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "BM25",
+      "k": 15,
+      "recall_at_k": 0.7443,
+      "covered_gold": 262,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "BM25",
+      "k": 20,
+      "recall_at_k": 1.0,
+      "covered_gold": 352,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-TF-IDF",
+      "k": 5,
+      "recall_at_k": 0.2358,
+      "covered_gold": 83,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-TF-IDF",
+      "k": 10,
+      "recall_at_k": 0.5057,
+      "covered_gold": 178,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-TF-IDF",
+      "k": 15,
+      "recall_at_k": 0.7443,
+      "covered_gold": 262,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-TF-IDF",
+      "k": 20,
+      "recall_at_k": 1.0,
+      "covered_gold": 352,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-LSI",
+      "k": 5,
+      "recall_at_k": 0.2472,
+      "covered_gold": 87,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-LSI",
+      "k": 10,
+      "recall_at_k": 0.483,
+      "covered_gold": 170,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-LSI",
+      "k": 15,
+      "recall_at_k": 0.7244,
+      "covered_gold": 255,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "VSM-LSI",
+      "k": 20,
+      "recall_at_k": 0.9403,
+      "covered_gold": 331,
+      "total_gold": 352
+    }
+  ],
+  "ir_baselines": [
+    {
+      "dataset": "ebt",
+      "method": "BM25",
+      "best_f2_threshold": {
+        "threshold": 6.193,
+        "tp": 23,
+        "fp": 63,
+        "fn": 28,
+        "precision": 0.2674,
+        "recall": 0.451,
+        "f1": 0.3358,
+        "f2": 0.3966,
+        "mlr": 0.549
+      },
+      "fixed_top3": {
+        "tp": 26,
+        "fp": 97,
+        "fn": 25,
+        "precision": 0.2114,
+        "recall": 0.5098,
+        "f1": 0.2989,
+        "f2": 0.3976,
+        "mlr": 0.4902
+      }
+    },
+    {
+      "dataset": "ebt",
+      "method": "VSM-TF-IDF",
+      "best_f2_threshold": {
+        "threshold": 0.1827,
+        "tp": 23,
+        "fp": 55,
+        "fn": 28,
+        "precision": 0.2949,
+        "recall": 0.451,
+        "f1": 0.3566,
+        "f2": 0.4078,
+        "mlr": 0.549
+      },
+      "fixed_top3": {
+        "tp": 28,
+        "fp": 95,
+        "fn": 23,
+        "precision": 0.2276,
+        "recall": 0.549,
+        "f1": 0.3218,
+        "f2": 0.4281,
+        "mlr": 0.451
+      }
+    },
+    {
+      "dataset": "ebt",
+      "method": "VSM-LSI",
+      "best_f2_threshold": {
+        "threshold": 0.1927,
+        "tp": 23,
+        "fp": 60,
+        "fn": 28,
+        "precision": 0.2771,
+        "recall": 0.451,
+        "f1": 0.3433,
+        "f2": 0.4007,
+        "mlr": 0.549
+      },
+      "fixed_top3": {
+        "tp": 27,
+        "fp": 96,
+        "fn": 24,
+        "precision": 0.2195,
+        "recall": 0.5294,
+        "f1": 0.3103,
+        "f2": 0.4128,
+        "mlr": 0.4706
+      }
+    },
+    {
+      "dataset": "easyclinic",
+      "method": "BM25",
+      "best_f2_threshold": {
+        "threshold": 21.5105,
+        "tp": 17,
+        "fp": 136,
+        "fn": 46,
+        "precision": 0.1111,
+        "recall": 0.2698,
+        "f1": 0.1574,
+        "f2": 0.2099,
+        "mlr": 0.7302
+      },
+      "fixed_top3": {
+        "tp": 8,
+        "fp": 82,
+        "fn": 55,
+        "precision": 0.0889,
+        "recall": 0.127,
+        "f1": 0.1046,
+        "f2": 0.117,
+        "mlr": 0.873
+      }
+    },
+    {
+      "dataset": "easyclinic",
+      "method": "VSM-TF-IDF",
+      "best_f2_threshold": {
+        "threshold": 0.2124,
+        "tp": 22,
+        "fp": 39,
+        "fn": 41,
+        "precision": 0.3607,
+        "recall": 0.3492,
+        "f1": 0.3548,
+        "f2": 0.3514,
+        "mlr": 0.6508
+      },
+      "fixed_top3": {
+        "tp": 6,
+        "fp": 84,
+        "fn": 57,
+        "precision": 0.0667,
+        "recall": 0.0952,
+        "f1": 0.0784,
+        "f2": 0.0877,
+        "mlr": 0.9048
+      }
+    },
+    {
+      "dataset": "easyclinic",
+      "method": "VSM-LSI",
+      "best_f2_threshold": {
+        "threshold": 0.2061,
+        "tp": 22,
+        "fp": 40,
+        "fn": 41,
+        "precision": 0.3548,
+        "recall": 0.3492,
+        "f1": 0.352,
+        "f2": 0.3503,
+        "mlr": 0.6508
+      },
+      "fixed_top3": {
+        "tp": 6,
+        "fp": 84,
+        "fn": 57,
+        "precision": 0.0667,
+        "recall": 0.0952,
+        "f1": 0.0784,
+        "f2": 0.0877,
+        "mlr": 0.9048
+      }
+    },
+    {
+      "dataset": "libest",
+      "method": "BM25",
+      "best_f2_threshold": {
+        "threshold": 0.5151,
+        "tp": 86,
+        "fp": 145,
+        "fn": 266,
+        "precision": 0.3723,
+        "recall": 0.2443,
+        "f1": 0.295,
+        "f2": 0.2624,
+        "mlr": 0.7557
+      },
+      "fixed_top3": {
+        "tp": 54,
+        "fp": 102,
+        "fn": 298,
+        "precision": 0.3462,
+        "recall": 0.1534,
+        "f1": 0.2126,
+        "f2": 0.1726,
+        "mlr": 0.8466
+      }
+    },
+    {
+      "dataset": "libest",
+      "method": "VSM-TF-IDF",
+      "best_f2_threshold": {
+        "threshold": 0.0048,
+        "tp": 86,
+        "fp": 145,
+        "fn": 266,
+        "precision": 0.3723,
+        "recall": 0.2443,
+        "f1": 0.295,
+        "f2": 0.2624,
+        "mlr": 0.7557
+      },
+      "fixed_top3": {
+        "tp": 54,
+        "fp": 102,
+        "fn": 298,
+        "precision": 0.3462,
+        "recall": 0.1534,
+        "f1": 0.2126,
+        "f2": 0.1726,
+        "mlr": 0.8466
+      }
+    },
+    {
+      "dataset": "libest",
+      "method": "VSM-LSI",
+      "best_f2_threshold": {
+        "threshold": 0.0003,
+        "tp": 182,
+        "fp": 364,
+        "fn": 170,
+        "precision": 0.3333,
+        "recall": 0.517,
+        "f1": 0.4053,
+        "f2": 0.4657,
+        "mlr": 0.483
+      },
+      "fixed_top3": {
+        "tp": 51,
+        "fp": 105,
+        "fn": 301,
+        "precision": 0.3269,
+        "recall": 0.1449,
+        "f1": 0.2008,
+        "f2": 0.163,
+        "mlr": 0.8551
+      }
+    }
+  ]
+}

@@ -1,0 +1,3202 @@
+dataset,requirement_id,test_id,requirement_text,test_text,annotator_1_verdict,annotator_2_verdict,adjudicated_verdict,notes
+ebt,102,141,Only registered subscribers shall be allowed to establish traces.,"Subscriber is registered
+Subscriber establishes a trace between a UML artifact and a requirement.
+A trace is established between the UML artifact and the requirement.",,,,
+ebt,103,143,A user shall register as a subscriber.,"The subscriber is a valid subscriber At least one valid subscriber manager is in the system
+The subscriber registers itself with the subscriber manager.
+The subscriber is registered under the subscriber manager.",,,,
+ebt,104,143,On registration a subscriber shall register itself under the control of a subscribermanager,"The subscriber is a valid subscriber At least one valid subscriber manager is in the system
+The subscriber registers itself with the subscriber manager.
+The subscriber is registered under the subscriber manager.",,,,
+ebt,104,144,On registration a subscriber shall register itself under the control of a subscribermanager,"The subscriber is a valid subscriber
+The subscriber attempts to exit from the registration process without registering itself under a subscriber manager.
+The subscriber is removed from the system.",,,,
+ebt,105,141,The user shall establish traces between requirements and other types of artifacts by establishing a subscription from an artifact to the relevant requirement,"Subscriber is registered
+Subscriber establishes a trace between a UML artifact and a requirement.
+A trace is established between the UML artifact and the requirement.",,,,
+ebt,105,142,The user shall establish traces between requirements and other types of artifacts by establishing a subscription from an artifact to the relevant requirement,"The proposed Subscriber is not registered
+Subscriber attempts to establish a trace between a UML artifact and a requirement.
+No trace is established between the UML artifact and the requirement.",,,,
+ebt,106,143,Each artifact shall be placed under the control of a subscribermanager,"The subscriber is a valid subscriber At least one valid subscriber manager is in the system
+The subscriber registers itself with the subscriber manager.
+The subscriber is registered under the subscriber manager.",,,,
+ebt,106,144,Each artifact shall be placed under the control of a subscribermanager,"The subscriber is a valid subscriber
+The subscriber attempts to exit from the registration process without registering itself under a subscriber manager.
+The subscriber is removed from the system.",,,,
+ebt,107,145,The user shall be able to delete subscriptions.,"At least one subscription has been established in the system
+The user deletes the subscription
+The subscription has been deleted.",,,,
+ebt,108,146,A subscribermanager shall register itself with the eventserver so that it may receive relevant event messages.,"A subscriber manager has been created.
+The subscriber manager registers its IP address, port, and name with the event server
+The subscriber manager is registered with the event server.",,,,
+ebt,109,147,If the subscribermanager is online; the push model shall be used to send it event notifications in real time.,The requirement changes. An event notification is sent to the relevant subscriber manager. Postconditions:,,,,
+ebt,110,148,Whenever the subscribermanager first comes on line; it shall implement the pull model to retrieve outstanding event messages from the eventserver.,Test case: Subscriber Manager comes online and checks for missed events (3.1.3) Preconditions: The subscriber manager is off line. The event server has stored an event notification that was not previously delivered to the subscriber manager. Steps: The subscriber manager comes online. Postconditions: The subscriber manager has successfully downloaded the relevant event notifications from the event server.,,,,
+ebt,111,149,A subscribermanager shall receive event notifications on behalf of the artifacts that it manages.,An event notification is sent to the subscriber manager for a registered subscriber. The relevant subscriber manager receives the event notification. Postconditions: The event notification message is stored in the local event log.,,,,
+ebt,111,150,A subscribermanager shall receive event notifications on behalf of the artifacts that it manages.,An event notification is sent to the subscriber manager for a registered subscriber. The relevant subscriber manager receives the event notification. Postconditions: The event notification message is processed according to predefined protocols.,,,,
+ebt,112,143,A subscribermanager shall manage traces for one or more artifacts.,"The subscriber is a valid subscriber At least one valid subscriber manager is in the system
+The subscriber registers itself with the subscriber manager.
+The subscriber is registered under the subscriber manager.",,,,
+ebt,112,144,A subscribermanager shall manage traces for one or more artifacts.,"The subscriber is a valid subscriber
+The subscriber attempts to exit from the registration process without registering itself under a subscriber manager.
+The subscriber is removed from the system.",,,,
+ebt,113,149,On receipt of an event message; the subscribermanager shall differentiate between speculative and evolutionary events.,An event notification is sent to the subscriber manager for a registered subscriber. The relevant subscriber manager receives the event notification. Postconditions: The event notification message is stored in the local event log.,,,,
+ebt,113,150,On receipt of an event message; the subscribermanager shall differentiate between speculative and evolutionary events.,An event notification is sent to the subscriber manager for a registered subscriber. The relevant subscriber manager receives the event notification. Postconditions: The event notification message is processed according to predefined protocols.,,,,
+ebt,114,149,The subscribermanager shall store information for evolutionary events in an eventlog.,An event notification is sent to the subscriber manager for a registered subscriber. The relevant subscriber manager receives the event notification. Postconditions: The event notification message is stored in the local event log.,,,,
+ebt,115,151,The user shall be able to construct speculative queries using a GUI.,Test case: User constructs a speculative query (3.4.1) Preconditions: At least one performance model has been built. Requirements and constraints have been defined for this performance model. Steps: The user constructs a speculative query using a GUI tool. Postconditions: A speculative event message is received by the event server.,,,,
+ebt,116,152,The subscribermanager shall immediately process speculative events.,A response is sent to the speculative event. The performance model is restored to its original state,,,,
+ebt,117,152,The subscribermanager shall re execute the model using the speculative values.,A response is sent to the speculative event. The performance model is restored to its original state,,,,
+ebt,118,152,The subscribermanager shall report results indicating whether the speculative change negatively impacts other requirements and constraints.,A response is sent to the speculative event. The performance model is restored to its original state,,,,
+ebt,119,152,The subscribermanager shall restore the executable model to its prior state.,A response is sent to the speculative event. The performance model is restored to its original state,,,,
+ebt,120,153,The prototype system shall utilize a driver to trigger events.,The user specifies a new event. The user adds a new requirement Postconditions: A new event message is sent.,,,,
+ebt,120,154,The prototype system shall utilize a driver to trigger events.,The user specifies a decompose event. The user selects an existing requirement and decomposes it into two or more requirements. Postconditions: The requirement is decomposed into two or more events. A decompose event message is sent. Temporary links are established between the original requirement and its decomposed parts.,,,,
+ebt,120,155,The prototype system shall utilize a driver to trigger events.,The user specifies a refine event. The user selects an existing requirement and adds an additional requirement related to it. Postconditions: The requirement is refined by adding at least one related requirement. A refine event message is sent. Temporary links are established between the original requirement and its refinements.,,,,
+ebt,120,156,The prototype system shall utilize a driver to trigger events.,The user specifies a modify event. The user selects an existing requirement and changes it. Postconditions: The requirement is changed. A modify event message is sent. Existing links from the original requirement are changed to tentative status.,,,,
+ebt,120,157,The prototype system shall utilize a driver to trigger events.,The user specifies a delete event. The user selects an existing requirement and deletes it. Postconditions: The status of the requirement is set to obsolete. A delete event message is sent. Existing links from the obsolete requirement are set to tentative status.,,,,
+ebt,120,158,The prototype system shall utilize a driver to trigger events.,The user specifies a merge event. The user specifies two or more requirements to merge. Postconditions: The requirements are merged. A merge event message is sent. Existing links from the original requirements are assigned to the newly merged requirement.,,,,
+ebt,121,153,Event types shall include adding new requirements.,The user specifies a new event. The user adds a new requirement Postconditions: A new event message is sent.,,,,
+ebt,122,154,Event types shall include decomposing one requirement into two or more requirements.,The user specifies a decompose event. The user selects an existing requirement and decomposes it into two or more requirements. Postconditions: The requirement is decomposed into two or more events. A decompose event message is sent. Temporary links are established between the original requirement and its decomposed parts.,,,,
+ebt,123,155,Event types shall include refining one requirement by adding an additional requirement to the existing one.,The user specifies a refine event. The user selects an existing requirement and adds an additional requirement related to it. Postconditions: The requirement is refined by adding at least one related requirement. A refine event message is sent. Temporary links are established between the original requirement and its refinements.,,,,
+ebt,124,156,Event types shall include modifying a requirement.,The user specifies a modify event. The user selects an existing requirement and changes it. Postconditions: The requirement is changed. A modify event message is sent. Existing links from the original requirement are changed to tentative status.,,,,
+ebt,125,157,Event types shall include deleting a requirement.,The user specifies a delete event. The user selects an existing requirement and deletes it. Postconditions: The status of the requirement is set to obsolete. A delete event message is sent. Existing links from the obsolete requirement are set to tentative status.,,,,
+ebt,126,158,Event types shall include merging requirements.,The user specifies a merge event. The user specifies two or more requirements to merge. Postconditions: The requirements are merged. A merge event message is sent. Existing links from the original requirements are assigned to the newly merged requirement.,,,,
+ebt,127,159,The eventserver shall receive event messages when a requirement changes.,The event server receives an event message. The event server parses the event message into its constituent parts. The event server categorizes each event according to whether it is speculative or evolutionary. The event server stores event details in its event log. Postconditions: The event is stored in the log. The event is categorized according to whether it is evolutionary or speculative.,,,,
+ebt,128,159,On receipt of an event message the eventserver shall record the event in an eventlog.,The event server receives an event message. The event server parses the event message into its constituent parts. The event server categorizes each event according to whether it is speculative or evolutionary. The event server stores event details in its event log. Postconditions: The event is stored in the log. The event is categorized according to whether it is evolutionary or speculative.,,,,
+ebt,129,160,On receipt of an event; the eventserver shall identify all relevant subscribers for the event.,All relevant subscribers are identified.,,,,
+ebt,130,159,The eventserver shall differentiate between evolutionary and speculative events.,The event server receives an event message. The event server parses the event message into its constituent parts. The event server categorizes each event according to whether it is speculative or evolutionary. The event server stores event details in its event log. Postconditions: The event is stored in the log. The event is categorized according to whether it is evolutionary or speculative.,,,,
+ebt,131,161,When an evolutionary event occurs; the eventserver shall notify subscribers of the event.,Test case: Notify subscribers when an evolutionary event occurs (5.5) Preconditions: The event server has received an evolutionary event message. The event server has identified a list of subscribers. Steps: The event server identifies the subscriber manager for each subscriber. The event server identifies the IP address and port for each relevant subscriber manager. The event server builds a notification event message and sends it to each relevant subscriber manager. Postconditions: The event message is received by each relevant subscriber manager or behalf of its managed subscribers.,,,,
+ebt,132,162,For speculative events; the eventserver shall construct a composite event message.,"Test case: Event server constructs composite event message for a speculate event (5.6)(5.6.1)(5.6.2)(5.6.3)(5.6.4) Preconditions: The event server has received a speculative event message. The event server has identified a list of subscribers. Steps: For each identified subscriber the event server identifies all additional requirements that are linked to the same artifact. The event server polls DOORS to obtain additional quantitative information for each of these additional requirements. The event server constructs a composite event message that includes the requirement that has changed, plus quantitative constraints obtained from other related requirements. The customized event message is sent to the relevant subscriber.",,,,
+ebt,133,162,The eventserver shall identify all related requirements and constraints for each impacted executable model.,"Test case: Event server constructs composite event message for a speculate event (5.6)(5.6.1)(5.6.2)(5.6.3)(5.6.4) Preconditions: The event server has received a speculative event message. The event server has identified a list of subscribers. Steps: For each identified subscriber the event server identifies all additional requirements that are linked to the same artifact. The event server polls DOORS to obtain additional quantitative information for each of these additional requirements. The event server constructs a composite event message that includes the requirement that has changed, plus quantitative constraints obtained from other related requirements. The customized event message is sent to the relevant subscriber.",,,,
+ebt,134,162,The eventserver shall retrieve quantitative values related to these additional requirements and constraints through querying the requirements management tool.,"Test case: Event server constructs composite event message for a speculate event (5.6)(5.6.1)(5.6.2)(5.6.3)(5.6.4) Preconditions: The event server has received a speculative event message. The event server has identified a list of subscribers. Steps: For each identified subscriber the event server identifies all additional requirements that are linked to the same artifact. The event server polls DOORS to obtain additional quantitative information for each of these additional requirements. The event server constructs a composite event message that includes the requirement that has changed, plus quantitative constraints obtained from other related requirements. The customized event message is sent to the relevant subscriber.",,,,
+ebt,135,162,The eventserver shall create a composite speculative message which includes the speculative event plus all related requirements and constraint values for each impacted model.,"Test case: Event server constructs composite event message for a speculate event (5.6)(5.6.1)(5.6.2)(5.6.3)(5.6.4) Preconditions: The event server has received a speculative event message. The event server has identified a list of subscribers. Steps: For each identified subscriber the event server identifies all additional requirements that are linked to the same artifact. The event server polls DOORS to obtain additional quantitative information for each of these additional requirements. The event server constructs a composite event message that includes the requirement that has changed, plus quantitative constraints obtained from other related requirements. The customized event message is sent to the relevant subscriber.",,,,
+ebt,136,162,The eventserver shall send the customized message to each impacted executable model.,"Test case: Event server constructs composite event message for a speculate event (5.6)(5.6.1)(5.6.2)(5.6.3)(5.6.4) Preconditions: The event server has received a speculative event message. The event server has identified a list of subscribers. Steps: For each identified subscriber the event server identifies all additional requirements that are linked to the same artifact. The event server polls DOORS to obtain additional quantitative information for each of these additional requirements. The event server constructs a composite event message that includes the requirement that has changed, plus quantitative constraints obtained from other related requirements. The customized event message is sent to the relevant subscriber.",,,,
+ebt,137,163,The user shall view all evolutionary events received for a specific artifact in the order in which they were received.,Test case: Events are displayed in the order in which they are received.(6.1) Preconditions: At least three event messages received for a single artifact. Steps: The user activates the notification process tool. The user selects the artifact. Event messages are displayed in the order in which they were received. Postconditions: none,,,,
+ebt,137,164,The user shall view all evolutionary events received for a specific artifact in the order in which they were received.,No events are processed.,,,,
+ebt,138,165,The user shall update related artifacts according to the information contained in the event messages.,"Test case: User processes an event message (6.2)(6.3)(6.4) Preconditions: Event messages are displayed for a single artifact. Steps: The user examines the first event message. The user applies any information from the event message to update the artifact accordingly. The user selects which of the tentative links should be made permanent and which ones should be discarded. Postconditions: The links in the event server are changed according to the users directions. Any additional event messages that had previously been sent on the basis of a tentative link, and for which the tentative link has now been eliminated, are removed from the event processing list and display.",,,,
+ebt,139,165,The user shall eliminate unnecessary traces that were temporarily constructed by the eventserver during initial event processing.,"Test case: User processes an event message (6.2)(6.3)(6.4) Preconditions: Event messages are displayed for a single artifact. Steps: The user examines the first event message. The user applies any information from the event message to update the artifact accordingly. The user selects which of the tentative links should be made permanent and which ones should be discarded. Postconditions: The links in the event server are changed according to the users directions. Any additional event messages that had previously been sent on the basis of a tentative link, and for which the tentative link has now been eliminated, are removed from the event processing list and display.",,,,
+ebt,140,165,The notification processing system shall automatically eliminate any events that are not longer valid as a result of the user eliminating temporary traces.,"Test case: User processes an event message (6.2)(6.3)(6.4) Preconditions: Event messages are displayed for a single artifact. Steps: The user examines the first event message. The user applies any information from the event message to update the artifact accordingly. The user selects which of the tentative links should be made permanent and which ones should be discarded. Postconditions: The links in the event server are changed according to the users directions. Any additional event messages that had previously been sent on the basis of a tentative link, and for which the tentative link has now been eliminated, are removed from the event processing list and display.",,,,
+easyclinic,14,81,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a First Date:,,,,
+easyclinic,14,82,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a First Date:,,,,
+easyclinic,14,83,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a First Date:,,,,
+easyclinic,14,84,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a First Date:,,,,
+easyclinic,14,85,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a Day Date:,,,,
+easyclinic,14,86,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a Day Date:,,,,
+easyclinic,14,87,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a Day Date:,,,,
+easyclinic,14,88,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a Day Date:,,,,
+easyclinic,14,89,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a visit Date:,,,,
+easyclinic,14,90,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a visit Date:,,,,
+easyclinic,14,91,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a visit Date:,,,,
+easyclinic,14,92,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Test case reservation a visit Date:,,,,
+easyclinic,14,93,"Book visit
+Book visit
+It allows the operator to meet
+request for a booking service
+made by an ambulatory patient
+The Operator has an interest in the record
+renting an outpatient service
+requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and has issued to
+The module R S A properly completed
+The data in the S I O
+not be modified
+Success: The outpatient service
+required is properly booked
+The operator activates the execution of
+service booking service
+Outpatient
+1
+First visit
+The Operator has
+received a request
+First visit
+part of a patient
+Inserting anagrafica
+patient
+2 View the mask
+for booking of
+service
+Outpatient
+3 Select the type of visit
+that the patient wants
+make
+4 Inserts motivation of the
+Request
+5 Confirm data inserted
+6 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+Includes 7 (Select dates
+available)
+8 Confirm your reservation
+9 Stores data
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+6 1 Show an appropriate message
+6 2 Reinserts execution from step 2
+Operator cancels the operation
+Reservations
+5 1 ends the use case with failure
+8 1
+9 1 For a first visit has shown to this point
+that will be saved even the personal data
+In addition, the patient always in the case of a
+Before visiting the system will
+view and print the card in hospital
+patient",Reservation test case for a type of date:,,,,
+easyclinic,15,101,"Changing reservation
+Changing reservation
+It allows the operator to meet
+request to change a reservation
+a service by Outpatient
+To change a patient means the
+shift the date to a date
+Next
+The Operator has an interest in changing the
+renting an outpatient service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the amendment is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+successfully slipped a date
+Next
+The operator activates the execution of
+Service to changing a reservation
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be change
+3 Confirm selection
+4 View the mask
+for changing the
+Reservations
+5 Includes (Select dates
+available)
+6 confirm the change
+7 Verification that the sequence
+Reservations is
+valid
+(See BrValSeq)
+Remember the 8
+updates
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+7 1 System: Show an appropriate message
+7 2 System: Rejuvenating running from 4 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+6 1
+7 1 The sequence of reservations must be ricontrollata
+because the patient may take the
+Editing a different reservation
+since last",Test case of a First Amendment to visit Date:,,,,
+easyclinic,15,102,"Changing reservation
+Changing reservation
+It allows the operator to meet
+request to change a reservation
+a service by Outpatient
+To change a patient means the
+shift the date to a date
+Next
+The Operator has an interest in changing the
+renting an outpatient service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the amendment is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+successfully slipped a date
+Next
+The operator activates the execution of
+Service to changing a reservation
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be change
+3 Confirm selection
+4 View the mask
+for changing the
+Reservations
+5 Includes (Select dates
+available)
+6 confirm the change
+7 Verification that the sequence
+Reservations is
+valid
+(See BrValSeq)
+Remember the 8
+updates
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+7 1 System: Show an appropriate message
+7 2 System: Rejuvenating running from 4 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+6 1
+7 1 The sequence of reservations must be ricontrollata
+because the patient may take the
+Editing a different reservation
+since last",Edit test case of a Day Hospital Date:,,,,
+easyclinic,15,103,"Changing reservation
+Changing reservation
+It allows the operator to meet
+request to change a reservation
+a service by Outpatient
+To change a patient means the
+shift the date to a date
+Next
+The Operator has an interest in changing the
+renting an outpatient service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the amendment is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+successfully slipped a date
+Next
+The operator activates the execution of
+Service to changing a reservation
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be change
+3 Confirm selection
+4 View the mask
+for changing the
+Reservations
+5 Includes (Select dates
+available)
+6 confirm the change
+7 Verification that the sequence
+Reservations is
+valid
+(See BrValSeq)
+Remember the 8
+updates
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+7 1 System: Show an appropriate message
+7 2 System: Rejuvenating running from 4 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+6 1
+7 1 The sequence of reservations must be ricontrollata
+because the patient may take the
+Editing a different reservation
+since last",Edit test case of a Day Hospital Date:,,,,
+easyclinic,15,104,"Changing reservation
+Changing reservation
+It allows the operator to meet
+request to change a reservation
+a service by Outpatient
+To change a patient means the
+shift the date to a date
+Next
+The Operator has an interest in changing the
+renting an outpatient service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the amendment is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+successfully slipped a date
+Next
+The operator activates the execution of
+Service to changing a reservation
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be change
+3 Confirm selection
+4 View the mask
+for changing the
+Reservations
+5 Includes (Select dates
+available)
+6 confirm the change
+7 Verification that the sequence
+Reservations is
+valid
+(See BrValSeq)
+Remember the 8
+updates
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+7 1 System: Show an appropriate message
+7 2 System: Rejuvenating running from 4 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+6 1
+7 1 The sequence of reservations must be ricontrollata
+because the patient may take the
+Editing a different reservation
+since last",Edit test case of a visit by Date:,,,,
+easyclinic,15,105,"Changing reservation
+Changing reservation
+It allows the operator to meet
+request to change a reservation
+a service by Outpatient
+To change a patient means the
+shift the date to a date
+Next
+The Operator has an interest in changing the
+renting an outpatient service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the amendment is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+successfully slipped a date
+Next
+The operator activates the execution of
+Service to changing a reservation
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be change
+3 Confirm selection
+4 View the mask
+for changing the
+Reservations
+5 Includes (Select dates
+available)
+6 confirm the change
+7 Verification that the sequence
+Reservations is
+valid
+(See BrValSeq)
+Remember the 8
+updates
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+7 1 System: Show an appropriate message
+7 2 System: Rejuvenating running from 4 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+6 1
+7 1 The sequence of reservations must be ricontrollata
+because the patient may take the
+Editing a different reservation
+since last",Edit test case of a visit by Date:,,,,
+easyclinic,15,106,"Changing reservation
+Changing reservation
+It allows the operator to meet
+request to change a reservation
+a service by Outpatient
+To change a patient means the
+shift the date to a date
+Next
+The Operator has an interest in changing the
+renting an outpatient service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the amendment is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+successfully slipped a date
+Next
+The operator activates the execution of
+Service to changing a reservation
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be change
+3 Confirm selection
+4 View the mask
+for changing the
+Reservations
+5 Includes (Select dates
+available)
+6 confirm the change
+7 Verification that the sequence
+Reservations is
+valid
+(See BrValSeq)
+Remember the 8
+updates
+Notify the operator 10
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+7 1 System: Show an appropriate message
+7 2 System: Rejuvenating running from 4 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+6 1
+7 1 The sequence of reservations must be ricontrollata
+because the patient may take the
+Editing a different reservation
+since last",Edit test case of a Day Hospital Date:,,,,
+easyclinic,16,100,"Cancel Reservation
+Cancel Reservation
+It allows the operator to meet
+request for annulment of a
+renting an outpatient service
+by a patient
+The Operator's interest to cancel
+reservation an outpatient ambulatorial service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the cancellation is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+definitively annulled
+The operator activates the execution of
+service cancellation of a
+Reservations
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be changing
+3 Confirm cancellation
+4 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+5 Cancel Reservation
+6 Notify the operator
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+4 1 Show an appropriate message
+4 2 Reinserts running from 1 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+4 1 The sequence of reservations must be ricontrollata
+because the patient may take
+the cancellation of a reservation other than the
+last",Testing houses delete a Visit Date:,,,,
+easyclinic,16,94,"Cancel Reservation
+Cancel Reservation
+It allows the operator to meet
+request for annulment of a
+renting an outpatient service
+by a patient
+The Operator's interest to cancel
+reservation an outpatient ambulatorial service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the cancellation is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+definitively annulled
+The operator activates the execution of
+service cancellation of a
+Reservations
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be changing
+3 Confirm cancellation
+4 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+5 Cancel Reservation
+6 Notify the operator
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+4 1 Show an appropriate message
+4 2 Reinserts running from 1 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+4 1 The sequence of reservations must be ricontrollata
+because the patient may take
+the cancellation of a reservation other than the
+last",Testing houses delete a First Date:,,,,
+easyclinic,16,95,"Cancel Reservation
+Cancel Reservation
+It allows the operator to meet
+request for annulment of a
+renting an outpatient service
+by a patient
+The Operator's interest to cancel
+reservation an outpatient ambulatorial service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the cancellation is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+definitively annulled
+The operator activates the execution of
+service cancellation of a
+Reservations
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be changing
+3 Confirm cancellation
+4 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+5 Cancel Reservation
+6 Notify the operator
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+4 1 Show an appropriate message
+4 2 Reinserts running from 1 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+4 1 The sequence of reservations must be ricontrollata
+because the patient may take
+the cancellation of a reservation other than the
+last",Testing houses delete a Day Date:,,,,
+easyclinic,16,96,"Cancel Reservation
+Cancel Reservation
+It allows the operator to meet
+request for annulment of a
+renting an outpatient service
+by a patient
+The Operator's interest to cancel
+reservation an outpatient ambulatorial service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the cancellation is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+definitively annulled
+The operator activates the execution of
+service cancellation of a
+Reservations
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be changing
+3 Confirm cancellation
+4 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+5 Cancel Reservation
+6 Notify the operator
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+4 1 Show an appropriate message
+4 2 Reinserts running from 1 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+4 1 The sequence of reservations must be ricontrollata
+because the patient may take
+the cancellation of a reservation other than the
+last",Testing houses delete a Visit Date:,,,,
+easyclinic,16,97,"Cancel Reservation
+Cancel Reservation
+It allows the operator to meet
+request for annulment of a
+renting an outpatient service
+by a patient
+The Operator's interest to cancel
+reservation an outpatient ambulatorial service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the cancellation is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+definitively annulled
+The operator activates the execution of
+service cancellation of a
+Reservations
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be changing
+3 Confirm cancellation
+4 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+5 Cancel Reservation
+6 Notify the operator
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+4 1 Show an appropriate message
+4 2 Reinserts running from 1 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+4 1 The sequence of reservations must be ricontrollata
+because the patient may take
+the cancellation of a reservation other than the
+last",Testing houses delete a Day Date:,,,,
+easyclinic,16,98,"Cancel Reservation
+Cancel Reservation
+It allows the operator to meet
+request for annulment of a
+renting an outpatient service
+by a patient
+The Operator's interest to cancel
+reservation an outpatient ambulatorial service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the cancellation is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+definitively annulled
+The operator activates the execution of
+service cancellation of a
+Reservations
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be changing
+3 Confirm cancellation
+4 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+5 Cancel Reservation
+6 Notify the operator
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+4 1 Show an appropriate message
+4 2 Reinserts running from 1 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+4 1 The sequence of reservations must be ricontrollata
+because the patient may take
+the cancellation of a reservation other than the
+last",Testing houses delete a Visit Date:,,,,
+easyclinic,16,99,"Cancel Reservation
+Cancel Reservation
+It allows the operator to meet
+request for annulment of a
+renting an outpatient service
+by a patient
+The Operator's interest to cancel
+reservation an outpatient ambulatorial service
+previously requested by a patient
+The Operator has been recognized by `
+System (See UcValOp) The patient is `
+been recognized by the system (See
+UcValPaz) and the reservation of which
+requires the cancellation is `this
+in the S I O
+The data in the S I O
+not be modified
+Success: The reservation is
+definitively annulled
+The operator activates the execution of
+service cancellation of a
+Reservations
+1 View the list of
+Reservations for the
+Patient
+2 Select the reservation
+to be changing
+3 Confirm cancellation
+4 Verify that the sequence
+Reservations are
+valid
+(See BrValSeq)
+5 Cancel Reservation
+6 Notify the operator
+that the operation was `
+concluded successfully
+Sequence reservations invalid
+4 1 Show an appropriate message
+4 2 Reinserts running from 1 step
+Operator cancels the operation
+Review
+3 1 ends the use case with failure
+4 1 The sequence of reservations must be ricontrollata
+because the patient may take
+the cancellation of a reservation other than the
+last",Testing houses delete a Visit Date:,,,,
+easyclinic,18,66,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",Entering Data:,,,,
+easyclinic,18,67,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",Entering test case data Date:,,,,
+easyclinic,18,68,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,69,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,70,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,71,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,72,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,73,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,74,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,75,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,76,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,77,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,78,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,79,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,18,80,"input anagrafica patient
+input anagrafica patient
+It allows the operator to enter
+the anagrafica of a patient who contact
+for the first time the outpatient
+The Operator has an interest in record
+the anagrafica of a new patient in
+As the contact for the first
+After the surgery and requires a
+Before booking for a Visit
+The Operator has been recognized by `
+System (See UcValOp) The Patient
+issued to the form S A R
+with the section about anagrafica
+successfully completed
+The data in the S I O
+not be modified
+Success: The anagrafica of the patient is
+correctly maintained in memory and
+stored in the S I O only
+end of the reservation of the First
+Visit
+The operator activates the execution of
+reservation service of a First
+Visit
+1 View the mask
+for input of necessary
+information
+2 Inserts data about anagrafica of
+Patient
+3 Confirm input
+4 Verify the data inserted
+by operator
+5 Build and assigns
+Hospital Card
+(See BrCreCar)
+10 First visit
+Invalid data set
+4 1 Display a message showing the
+data deemed invalid
+4 2 Reinserts running from 1 step
+underpinned the fields of the form with data
+inserted by operator
+Operator cancels function
+insertion
+3 1 ends the execution of use case with
+failure
+2 1 The anagrafica of a patient is characterized by `
+following data: name surname sex code
+Tax date of birth place of birth
+province of birth place of address
+home province of residence address ZIP code
+Additional telephone and Notes
+NB: In italics are highlighted data
+Optional whose inclusion does not affect
+on the correctly completion ofthe operation",input test case data Date:,,,,
+easyclinic,20,58,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,20,59,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,20,60,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,20,61,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,20,62,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,20,63,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,20,64,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,20,65,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+Patient
+Has an interest in validating the patient to
+access to the section relating to his
+information
+The Operator has been recognized by `
+System (See UcValOp) The patient must
+provide the operator with the Hospital or Card
+its tax code
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+System Operator and access to its
+section
+The Operator active enforcement of a
+depending on a specific
+patient
+1 View the mask
+for validating the
+Patient
+2 input the code of
+Hospital Card
+3 Confirm validation
+4 Verify that the code
+Card's Hospital
+identifies a patient
+within S I O
+5 Get information
+Patient
+6 Transfer in the memory
+Patient data
+Validation through tax code
+2 1 injects the tax code
+Patient
+2 2 Reinserts running from step 3
+Operator cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Login failed
+4 1 Show appropriate message
+4 2 Reinserts execution from step 2",Validation test case Patient Data:,,,,
+easyclinic,25,107,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+patient
+it's Interest to log on to
+see your information
+The patient must be in possession of
+Hospital Card
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+system and access to its section
+Patient access to Box Tower
+1 View the mask
+for the operation
+login
+2 input the code
+Hospital Card and the code
+PIN
+3 Confirm validation
+4 Verify that the couple
+(Hospital Card PIN)
+identifies a patient
+within S I O
+Patient cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Validation Failed
+4 1 Show appropriate message
+4 2 Reinserts running from 1 step",Login test case by Patient Data:,,,,
+easyclinic,25,108,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+patient
+it's Interest to log on to
+see your information
+The patient must be in possession of
+Hospital Card
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+system and access to its section
+Patient access to Box Tower
+1 View the mask
+for the operation
+login
+2 input the code
+Hospital Card and the code
+PIN
+3 Confirm validation
+4 Verify that the couple
+(Hospital Card PIN)
+identifies a patient
+within S I O
+Patient cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Validation Failed
+4 1 Show appropriate message
+4 2 Reinserts running from 1 step",Login test case by Patient Data:,,,,
+easyclinic,25,109,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+patient
+it's Interest to log on to
+see your information
+The patient must be in possession of
+Hospital Card
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+system and access to its section
+Patient access to Box Tower
+1 View the mask
+for the operation
+login
+2 input the code
+Hospital Card and the code
+PIN
+3 Confirm validation
+4 Verify that the couple
+(Hospital Card PIN)
+identifies a patient
+within S I O
+Patient cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Validation Failed
+4 1 Show appropriate message
+4 2 Reinserts running from 1 step",Login test case by Patient Data:,,,,
+easyclinic,25,110,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+patient
+it's Interest to log on to
+see your information
+The patient must be in possession of
+Hospital Card
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+system and access to its section
+Patient access to Box Tower
+1 View the mask
+for the operation
+login
+2 input the code
+Hospital Card and the code
+PIN
+3 Confirm validation
+4 Verify that the couple
+(Hospital Card PIN)
+identifies a patient
+within S I O
+Patient cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Validation Failed
+4 1 Show appropriate message
+4 2 Reinserts running from 1 step",Login test case by Patient Data:,,,,
+easyclinic,25,111,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+patient
+it's Interest to log on to
+see your information
+The patient must be in possession of
+Hospital Card
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+system and access to its section
+Patient access to Box Tower
+1 View the mask
+for the operation
+login
+2 input the code
+Hospital Card and the code
+PIN
+3 Confirm validation
+4 Verify that the couple
+(Hospital Card PIN)
+identifies a patient
+within S I O
+Patient cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Validation Failed
+4 1 Show appropriate message
+4 2 Reinserts running from 1 step",Login test case by Patient Data:,,,,
+easyclinic,25,112,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+patient
+it's Interest to log on to
+see your information
+The patient must be in possession of
+Hospital Card
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+system and access to its section
+Patient access to Box Tower
+1 View the mask
+for the operation
+login
+2 input the code
+Hospital Card and the code
+PIN
+3 Confirm validation
+4 Verify that the couple
+(Hospital Card PIN)
+identifies a patient
+within S I O
+Patient cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Validation Failed
+4 1 Show appropriate message
+4 2 Reinserts running from 1 step",Login test case by Patient Data:,,,,
+easyclinic,25,113,"Validation patient
+Validation patient
+He works to perform the functions
+necessary to authenticate an
+patient
+it's Interest to log on to
+see your information
+The patient must be in possession of
+Hospital Card
+The patient is not recognized `
+system
+Success: The patient is recognized by `
+system and access to its section
+Patient access to Box Tower
+1 View the mask
+for the operation
+login
+2 input the code
+Hospital Card and the code
+PIN
+3 Confirm validation
+4 Verify that the couple
+(Hospital Card PIN)
+identifies a patient
+within S I O
+Patient cancels function
+validation
+3 1 ends the execution of use case with
+failure
+Validation Failed
+4 1 Show appropriate message
+4 2 Reinserts running from 1 step",Login test case by Patient Data:,,,,
+easyclinic,7,51,"Validation operator
+Validation operator
+He works to perform the functions
+necessary to authenticate an
+Operator
+It's Interest to make their
+validation in order to use the
+all features available
+System
+The Operator is not recognized by
+system
+Success: The Operator is recognized by
+system and enabled it
+The operator tries to log on system
+1 View the mask
+for validation
+of operator
+2 Inserts login and password
+3 Confirm data
+4 verify login and
+identify a password
+Operator within
+the S I O
+5 allows access
+6 View the main mask
+Operator cancels the operation
+validation
+3 1 System: ends the execution of use case with
+failure
+Validation Failed
+4 1 System: Show appropriate message
+4 2 System: take back the execution by 1 point
+underpinned the fields of the form with data
+insert by user",Test case Operator Login Date:,,,,
+easyclinic,7,52,"Validation operator
+Validation operator
+He works to perform the functions
+necessary to authenticate an
+Operator
+It's Interest to make their
+validation in order to use the
+all features available
+System
+The Operator is not recognized by
+system
+Success: The Operator is recognized by
+system and enabled it
+The operator tries to log on system
+1 View the mask
+for validation
+of operator
+2 Inserts login and password
+3 Confirm data
+4 verify login and
+identify a password
+Operator within
+the S I O
+5 allows access
+6 View the main mask
+Operator cancels the operation
+validation
+3 1 System: ends the execution of use case with
+failure
+Validation Failed
+4 1 System: Show appropriate message
+4 2 System: take back the execution by 1 point
+underpinned the fields of the form with data
+insert by user",Login Operator test case by Date:,,,,
+easyclinic,7,53,"Validation operator
+Validation operator
+He works to perform the functions
+necessary to authenticate an
+Operator
+It's Interest to make their
+validation in order to use the
+all features available
+System
+The Operator is not recognized by
+system
+Success: The Operator is recognized by
+system and enabled it
+The operator tries to log on system
+1 View the mask
+for validation
+of operator
+2 Inserts login and password
+3 Confirm data
+4 verify login and
+identify a password
+Operator within
+the S I O
+5 allows access
+6 View the main mask
+Operator cancels the operation
+validation
+3 1 System: ends the execution of use case with
+failure
+Validation Failed
+4 1 System: Show appropriate message
+4 2 System: take back the execution by 1 point
+underpinned the fields of the form with data
+insert by user",Login Operator test case by Date:,,,,
+easyclinic,7,54,"Validation operator
+Validation operator
+He works to perform the functions
+necessary to authenticate an
+Operator
+It's Interest to make their
+validation in order to use the
+all features available
+System
+The Operator is not recognized by
+system
+Success: The Operator is recognized by
+system and enabled it
+The operator tries to log on system
+1 View the mask
+for validation
+of operator
+2 Inserts login and password
+3 Confirm data
+4 verify login and
+identify a password
+Operator within
+the S I O
+5 allows access
+6 View the main mask
+Operator cancels the operation
+validation
+3 1 System: ends the execution of use case with
+failure
+Validation Failed
+4 1 System: Show appropriate message
+4 2 System: take back the execution by 1 point
+underpinned the fields of the form with data
+insert by user",Login Operator test case by Date:,,,,
+easyclinic,7,55,"Validation operator
+Validation operator
+He works to perform the functions
+necessary to authenticate an
+Operator
+It's Interest to make their
+validation in order to use the
+all features available
+System
+The Operator is not recognized by
+system
+Success: The Operator is recognized by
+system and enabled it
+The operator tries to log on system
+1 View the mask
+for validation
+of operator
+2 Inserts login and password
+3 Confirm data
+4 verify login and
+identify a password
+Operator within
+the S I O
+5 allows access
+6 View the main mask
+Operator cancels the operation
+validation
+3 1 System: ends the execution of use case with
+failure
+Validation Failed
+4 1 System: Show appropriate message
+4 2 System: take back the execution by 1 point
+underpinned the fields of the form with data
+insert by user",Login Operator test case by Date:,,,,
+easyclinic,7,56,"Validation operator
+Validation operator
+He works to perform the functions
+necessary to authenticate an
+Operator
+It's Interest to make their
+validation in order to use the
+all features available
+System
+The Operator is not recognized by
+system
+Success: The Operator is recognized by
+system and enabled it
+The operator tries to log on system
+1 View the mask
+for validation
+of operator
+2 Inserts login and password
+3 Confirm data
+4 verify login and
+identify a password
+Operator within
+the S I O
+5 allows access
+6 View the main mask
+Operator cancels the operation
+validation
+3 1 System: ends the execution of use case with
+failure
+Validation Failed
+4 1 System: Show appropriate message
+4 2 System: take back the execution by 1 point
+underpinned the fields of the form with data
+insert by user",Login Operator test case by Date:,,,,
+easyclinic,7,57,"Validation operator
+Validation operator
+He works to perform the functions
+necessary to authenticate an
+Operator
+It's Interest to make their
+validation in order to use the
+all features available
+System
+The Operator is not recognized by
+system
+Success: The Operator is recognized by
+system and enabled it
+The operator tries to log on system
+1 View the mask
+for validation
+of operator
+2 Inserts login and password
+3 Confirm data
+4 verify login and
+identify a password
+Operator within
+the S I O
+5 allows access
+6 View the main mask
+Operator cancels the operation
+validation
+3 1 System: ends the execution of use case with
+failure
+Validation Failed
+4 1 System: Show appropriate message
+4 2 System: take back the execution by 1 point
+underpinned the fields of the form with data
+insert by user",Login Operator test case by Date:,,,,

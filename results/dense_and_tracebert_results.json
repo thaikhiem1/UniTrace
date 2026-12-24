@@ -1,0 +1,191 @@
+{
+  "dense_recall_at_k": [
+    {
+      "dataset": "ebt",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 5,
+      "recall_at_k": 0.7647,
+      "covered_gold": 39,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 10,
+      "recall_at_k": 0.9412,
+      "covered_gold": 48,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 15,
+      "recall_at_k": 0.9804,
+      "covered_gold": 50,
+      "total_gold": 51
+    },
+    {
+      "dataset": "ebt",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 20,
+      "recall_at_k": 0.9804,
+      "covered_gold": 50,
+      "total_gold": 51
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 5,
+      "recall_at_k": 0.2381,
+      "covered_gold": 15,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 10,
+      "recall_at_k": 0.4444,
+      "covered_gold": 28,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 15,
+      "recall_at_k": 0.5556,
+      "covered_gold": 35,
+      "total_gold": 63
+    },
+    {
+      "dataset": "easyclinic",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 20,
+      "recall_at_k": 0.5556,
+      "covered_gold": 35,
+      "total_gold": 63
+    },
+    {
+      "dataset": "libest",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 5,
+      "recall_at_k": 0.2955,
+      "covered_gold": 104,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 10,
+      "recall_at_k": 0.5455,
+      "covered_gold": 192,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 15,
+      "recall_at_k": 0.7898,
+      "covered_gold": 278,
+      "total_gold": 352
+    },
+    {
+      "dataset": "libest",
+      "retriever": "all-MiniLM-L6-v2",
+      "k": 20,
+      "recall_at_k": 0.9688,
+      "covered_gold": 341,
+      "total_gold": 352
+    }
+  ],
+  "tracebert": {
+    "device": "NVIDIA GeForce RTX 2050",
+    "in_domain": [
+      {
+        "dataset": "ebt",
+        "model": "TraceBERT (bert-base-uncased)",
+        "cv_folds": 3,
+        "time_s": 275.18,
+        "tp": 1,
+        "fp": 15,
+        "fn": 50,
+        "precision": 0.0625,
+        "recall": 0.0196,
+        "f1": 0.0299,
+        "f2": 0.0227,
+        "mlr": 0.9804
+      },
+      {
+        "dataset": "easyclinic",
+        "model": "TraceBERT (bert-base-uncased)",
+        "cv_folds": 3,
+        "time_s": 270.03,
+        "tp": 14,
+        "fp": 112,
+        "fn": 49,
+        "precision": 0.1111,
+        "recall": 0.2222,
+        "f1": 0.1481,
+        "f2": 0.1852,
+        "mlr": 0.7778
+      },
+      {
+        "dataset": "libest",
+        "model": "TraceBERT (bert-base-uncased)",
+        "cv_folds": 3,
+        "time_s": 708.6,
+        "tp": 263,
+        "fp": 392,
+        "fn": 89,
+        "precision": 0.4015,
+        "recall": 0.7472,
+        "f1": 0.5223,
+        "f2": 0.6374,
+        "mlr": 0.2528
+      }
+    ],
+    "cross_domain": [
+      {
+        "train_dataset": "ebt",
+        "test_dataset": "easyclinic",
+        "model": "TraceBERT (bert-base-uncased)",
+        "time_s": 134.35,
+        "tp": 63,
+        "fp": 1827,
+        "fn": 0,
+        "precision": 0.0333,
+        "recall": 1.0,
+        "f1": 0.0645,
+        "f2": 0.1471,
+        "mlr": 0.0
+      },
+      {
+        "train_dataset": "ebt",
+        "test_dataset": "libest",
+        "model": "TraceBERT (bert-base-uncased)",
+        "time_s": 147.19,
+        "tp": 352,
+        "fp": 740,
+        "fn": 0,
+        "precision": 0.3223,
+        "recall": 1.0,
+        "f1": 0.4875,
+        "f2": 0.704,
+        "mlr": 0.0
+      },
+      {
+        "train_dataset": "easyclinic",
+        "test_dataset": "ebt",
+        "model": "TraceBERT (bert-base-uncased)",
+        "time_s": 170.97,
+        "tp": 51,
+        "fp": 966,
+        "fn": 0,
+        "precision": 0.0501,
+        "recall": 1.0,
+        "f1": 0.0955,
+        "f2": 0.2088,
+        "mlr": 0.0
+      }
+    ]
+  }
+}
