@@ -1,0 +1,15 @@
+% Auto-generated tables from results/paper_audit_stats.json and results/calibration_audit.json
+
+\begin{table}[t]
+\centering
+\caption{Impact of fixing \texttt{TestArtifact.full\_text()} truncation across benchmarks.}
+\begin{tabular}{lccccc}
+\toprule
+Dataset & Avg Chars & Zero-Score \% & BM25 R@6 & TF-IDF R@6 & BM25 $F_2$ \\
+\midrule
+EBT & 272$\rightarrow$272 & 11.12\%$\rightarrow$11.12\% & 0.6471$\rightarrow$0.6471 & 0.6275$\rightarrow$0.6275 & 0.3979$\rightarrow$0.3979 \\
+EASYCLINIC & 32$\rightarrow$563 & 4.87\%$\rightarrow$0.0\% & 0.2222$\rightarrow$0.4127 & 0.1905$\rightarrow$0.4286 & 0.2099$\rightarrow$0.3241 \\
+LIBEST & 19$\rightarrow$795 & 78.85\%$\rightarrow$0.0\% & 0.2784$\rightarrow$0.2756 & 0.2784$\rightarrow$0.2756 & 0.2624$\rightarrow$0.4974 \\
+\bottomrule
+\end{tabular}
+\end{table}
