@@ -85,7 +85,13 @@ class TestArtifact(BaseModel):
     metadata: dict = Field(default_factory=dict)
 
     def full_text(self) -> str:
-        parts = [p for p in [self.title, self.preconditions, self.steps, self.expected] if p]
-        if parts:
+        structured = [p for p in [self.preconditions, self.steps, self.expected] if p]
+        if structured:
+            parts = ([self.title] if self.title else []) + structured
             return "\n".join(parts).strip()
-        return self.raw_text.strip()
+        raw = self.raw_text.strip()
+        if raw:
+            if self.title and self.title.strip() not in raw:
+                return f"{self.title.strip()}\n{raw}"
+            return raw
+        return self.title.strip()

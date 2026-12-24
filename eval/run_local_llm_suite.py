@@ -47,12 +47,18 @@ def get_candidate_pairs(
     retriever_name: str,
     top_k: int,
     max_reqs: int = 0,
+    split: str = "full",
 ) -> Tuple[List[Tuple[RequirementArtifact, TestArtifact]], Set[Tuple[str, str]]]:
     reqs, tests, gold_links = load_processed_dataset(dataset)
-    if max_reqs > 0:
+    if split == "dev12":
+        reqs = reqs[:12]
+    elif split == "heldout29":
+        reqs = reqs[12:]
+    elif max_reqs > 0:
         reqs = reqs[:max_reqs]
-        active_rids = {r.id for r in reqs}
-        gold_links = {(r, t) for (r, t) in gold_links if r in active_rids}
+
+    active_rids = {r.id for r in reqs}
+    gold_links = {(r, t) for (r, t) in gold_links if r in active_rids}
 
     if top_k <= 0 or top_k >= len(tests):
         pairs = [(r, t) for r in reqs for t in tests]
@@ -73,6 +79,21 @@ def get_candidate_pairs(
     return pairs, gold_links
 
 
+def _build_split_prefix(dataset: str, split: str) -> str:
+    return f"{dataset}_heldout29" if split == "heldout29" else dataset
+
+
+def _compute_specificity(
+    gold_links: Set[Tuple[str, str]],
+    pred_links: Set[Tuple[str, str]],
+    eval_pairs: Set[Tuple[str, str]],
+) -> float:
+    gold_in_slice = gold_links & eval_pairs
+    fp = len(pred_links - gold_in_slice)
+    tn = len(eval_pairs - gold_in_slice - pred_links)
+    return round(tn / (tn + fp), 4) if (tn + fp) > 0 else 0.0
+
+
 def run_unitrace_config(
     dataset: str,
     model: str,
@@ -82,15 +103,17 @@ def run_unitrace_config(
     constrained_json: bool = True,
     seed: int = 42,
     max_reqs: int = 0,
+    split: str = "full",
     out_dir: Path = Path("results/llm_runs"),
 ) -> Dict[str, object]:
     out_dir.mkdir(parents=True, exist_ok=True)
     mode_tag = "constrained" if constrained_json else "unconstrained"
-    tag = f"unitrace_{dataset}_{model.replace(':', '_')}_{ablation_name}_{retriever_name}_k{top_k}_{mode_tag}_s{seed}"
+    ds_tag = _build_split_prefix(dataset, split)
+    tag = f"unitrace_{ds_tag}_{model.replace(':', '_')}_{ablation_name}_{retriever_name}_k{top_k}_{mode_tag}_s{seed}"
     ckpt_path = out_dir / f"{tag}_ckpt.jsonl"
     summary_path = out_dir / f"{tag}_summary.json"
 
-    pairs, gold_links = get_candidate_pairs(dataset, retriever_name, top_k, max_reqs=max_reqs)
+    pairs, gold_links = get_candidate_pairs(dataset, retriever_name, top_k, max_reqs=max_reqs, split=split)
     cfg = ABLATION_PRESETS[ablation_name]
     llm = LLMClient(
         provider="ollama",
@@ -163,9 +186,11 @@ def run_unitrace_config(
         else:
             fallbacks += 1
 
+    eval_pairs = {(r.id, t.id) for r, t in pairs}
     summary = {
         "tag": tag,
         "dataset": dataset,
+        "split": split,
         "model": model,
         "ablation": ablation_name,
         "retriever": retriever_name,
@@ -173,7 +198,11 @@ def run_unitrace_config(
         "num_pairs_evaluated": len(pairs),
         "constrained_json": constrained_json,
         "seed": seed,
-        "link_metrics": compute_link_metrics(gold_links, pred_links),
+        "link_metrics": {
+            **compute_link_metrics(gold_links, pred_links),
+            "specificity": _compute_specificity(gold_links, pred_links, eval_pairs),
+        },
+        "slice_link_metrics": compute_link_metrics(gold_links & eval_pairs, pred_links),
         "head_agreement": compute_head_agreement(head_pairs),
         "operational": compute_operational_metrics(first_flags, 0.0, latencies),
         "verdict_counts": verdicts,
@@ -193,14 +222,16 @@ def run_decoupled_config(
     top_k: int,
     seed: int = 42,
     max_reqs: int = 0,
+    split: str = "full",
     out_dir: Path = Path("results/llm_runs"),
 ) -> Dict[str, object]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    tag = f"decoupled_{dataset}_{model.replace(':', '_')}_{retriever_name}_k{top_k}_s{seed}"
+    ds_tag = _build_split_prefix(dataset, split)
+    tag = f"decoupled_{ds_tag}_{model.replace(':', '_')}_{retriever_name}_k{top_k}_s{seed}"
     ckpt_path = out_dir / f"{tag}_ckpt.jsonl"
     summary_path = out_dir / f"{tag}_summary.json"
 
-    pairs, gold_links = get_candidate_pairs(dataset, retriever_name, top_k, max_reqs=max_reqs)
+    pairs, gold_links = get_candidate_pairs(dataset, retriever_name, top_k, max_reqs=max_reqs, split=split)
     llm = LLMClient(
         provider="ollama",
         model=model,
@@ -257,12 +288,18 @@ def run_decoupled_config(
                 pred_links.add((req.id, test.id))
             head_pairs.append((bool(row["trace_link"]), str(row["coverage_verdict"])))
 
+    eval_pairs = {(r.id, t.id) for r, t in pairs}
     summary = {
         "tag": tag,
         "dataset": dataset,
+        "split": split,
         "model": model,
         "num_pairs_evaluated": len(pairs),
-        "link_metrics": compute_link_metrics(gold_links, pred_links),
+        "link_metrics": {
+            **compute_link_metrics(gold_links, pred_links),
+            "specificity": _compute_specificity(gold_links, pred_links, eval_pairs),
+        },
+        "slice_link_metrics": compute_link_metrics(gold_links & eval_pairs, pred_links),
         "head_agreement": compute_head_agreement(head_pairs),
         "operational": compute_operational_metrics(first_flags, 0.0, latencies),
     }
@@ -363,6 +400,7 @@ def main():
     parser.add_argument("--retriever", default="minilm")
     parser.add_argument("--top-k", type=int, default=15)
     parser.add_argument("--max-reqs", type=int, default=0)
+    parser.add_argument("--split", default="full", choices=["full", "dev12", "heldout29"])
     parser.add_argument("--unconstrained", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
@@ -377,6 +415,7 @@ def main():
             constrained_json=not args.unconstrained,
             seed=args.seed,
             max_reqs=args.max_reqs,
+            split=args.split,
         )
     elif args.task == "decoupled":
         run_decoupled_config(
@@ -386,6 +425,7 @@ def main():
             top_k=args.top_k,
             seed=args.seed,
             max_reqs=args.max_reqs,
+            split=args.split,
         )
     else:
         run_ebt_degraded_eval(model=args.model, seed=args.seed)

@@ -4,3 +4,16 @@ __pycache__/
 .pytest_cache/
 .env
 data/raw/
+*.pdf
+*.docx
+Bien_Ban_*
+Huong_Dan_*
+Kich_Ban_*
+versions/
+figures/
+paper_assets/
+eval/build_*.py
+eval/export_*.py
+eval/revise_*.py
+eval/update_*.py
+eval/generate_figures.py

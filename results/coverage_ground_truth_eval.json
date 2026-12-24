@@ -1,0 +1,283 @@
+{
+  "annotation_file": "data\\processed\\ebt_coverage_ground_truth.csv",
+  "inter_annotator_agreement": {
+    "total_rows": 51,
+    "annotated_by_both": 51,
+    "missing_annotator_1": 0,
+    "missing_annotator_2": 0,
+    "missing_adjudicated": 0,
+    "raw_agreement": 0.9216,
+    "cohens_kappa": 0.8656,
+    "disagreements": [
+      {
+        "requirement_id": "105",
+        "test_id": "142",
+        "annotator_1": "PARTIAL",
+        "annotator_2": "NONE",
+        "adjudicated": "PARTIAL"
+      },
+      {
+        "requirement_id": "112",
+        "test_id": "143",
+        "annotator_1": "PARTIAL",
+        "annotator_2": "NONE",
+        "adjudicated": "PARTIAL"
+      },
+      {
+        "requirement_id": "123",
+        "test_id": "155",
+        "annotator_1": "FULL",
+        "annotator_2": "PARTIAL",
+        "adjudicated": "FULL"
+      },
+      {
+        "requirement_id": "127",
+        "test_id": "159",
+        "annotator_1": "FULL",
+        "annotator_2": "PARTIAL",
+        "adjudicated": "FULL"
+      }
+    ]
+  },
+  "llm_vs_human_coverage": [
+    {
+      "checkpoint": "decoupled_ebt_qwen2.5_1.5b_minilm_k6_s42_ckpt.jsonl",
+      "evaluated_gold_pairs": 14,
+      "gold_distribution": {
+        "PARTIAL": 7,
+        "FULL": 7
+      },
+      "pred_distribution": {
+        "FULL": 13,
+        "PARTIAL": 1
+      },
+      "metrics": {
+        "accuracy": 0.5714,
+        "macro_f1": 0.3167,
+        "weighted_f1": 0.475
+      },
+      "confusion_matrix": {
+        "FULL": {
+          "FULL": 7,
+          "PARTIAL": 0,
+          "NONE": 0
+        },
+        "PARTIAL": {
+          "FULL": 6,
+          "PARTIAL": 1,
+          "NONE": 0
+        },
+        "NONE": {
+          "FULL": 0,
+          "PARTIAL": 0,
+          "NONE": 0
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_ebt_heldout29_qwen2.5_1.5b_T1_T4_full_minilm_k6_constrained_s42_ckpt.jsonl",
+      "evaluated_gold_pairs": 31,
+      "gold_distribution": {
+        "PARTIAL": 11,
+        "NONE": 3,
+        "FULL": 17
+      },
+      "pred_distribution": {
+        "FULL": 24,
+        "PARTIAL": 5,
+        "NONE": 2
+      },
+      "metrics": {
+        "accuracy": 0.4516,
+        "macro_f1": 0.253,
+        "weighted_f1": 0.3921
+      },
+      "confusion_matrix": {
+        "FULL": {
+          "FULL": 13,
+          "PARTIAL": 2,
+          "NONE": 2
+        },
+        "PARTIAL": {
+          "FULL": 10,
+          "PARTIAL": 1,
+          "NONE": 0
+        },
+        "NONE": {
+          "FULL": 1,
+          "PARTIAL": 2,
+          "NONE": 0
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_ebt_heldout29_qwen2.5_3b_T1_T4_full_minilm_k6_constrained_s42_ckpt.jsonl",
+      "evaluated_gold_pairs": 31,
+      "gold_distribution": {
+        "PARTIAL": 11,
+        "NONE": 3,
+        "FULL": 17
+      },
+      "pred_distribution": {
+        "PARTIAL": 28,
+        "FULL": 3
+      },
+      "metrics": {
+        "accuracy": 0.4516,
+        "macro_f1": 0.288,
+        "weighted_f1": 0.3647
+      },
+      "confusion_matrix": {
+        "FULL": {
+          "FULL": 3,
+          "PARTIAL": 14,
+          "NONE": 0
+        },
+        "PARTIAL": {
+          "FULL": 0,
+          "PARTIAL": 11,
+          "NONE": 0
+        },
+        "NONE": {
+          "FULL": 0,
+          "PARTIAL": 3,
+          "NONE": 0
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_ebt_qwen2.5_1.5b_T1_base_minilm_k6_unconstrained_s42_ckpt.jsonl",
+      "evaluated_gold_pairs": 14,
+      "gold_distribution": {
+        "PARTIAL": 7,
+        "FULL": 7
+      },
+      "pred_distribution": {
+        "FULL": 12,
+        "NONE": 2
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "macro_f1": 0.2456,
+        "weighted_f1": 0.3684
+      },
+      "confusion_matrix": {
+        "FULL": {
+          "FULL": 7,
+          "PARTIAL": 0,
+          "NONE": 0
+        },
+        "PARTIAL": {
+          "FULL": 5,
+          "PARTIAL": 0,
+          "NONE": 2
+        },
+        "NONE": {
+          "FULL": 0,
+          "PARTIAL": 0,
+          "NONE": 0
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_ebt_qwen2.5_1.5b_T1_T4_full_minilm_k6_constrained_s42_ckpt.jsonl",
+      "evaluated_gold_pairs": 14,
+      "gold_distribution": {
+        "PARTIAL": 7,
+        "FULL": 7
+      },
+      "pred_distribution": {
+        "FULL": 13,
+        "PARTIAL": 1
+      },
+      "metrics": {
+        "accuracy": 0.4286,
+        "macro_f1": 0.2,
+        "weighted_f1": 0.3
+      },
+      "confusion_matrix": {
+        "FULL": {
+          "FULL": 6,
+          "PARTIAL": 1,
+          "NONE": 0
+        },
+        "PARTIAL": {
+          "FULL": 7,
+          "PARTIAL": 0,
+          "NONE": 0
+        },
+        "NONE": {
+          "FULL": 0,
+          "PARTIAL": 0,
+          "NONE": 0
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_ebt_qwen2.5_1.5b_T1_T4_full_minilm_k6_unconstrained_s42_ckpt.jsonl",
+      "evaluated_gold_pairs": 14,
+      "gold_distribution": {
+        "PARTIAL": 7,
+        "FULL": 7
+      },
+      "pred_distribution": {
+        "FULL": 14
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "macro_f1": 0.2222,
+        "weighted_f1": 0.3333
+      },
+      "confusion_matrix": {
+        "FULL": {
+          "FULL": 7,
+          "PARTIAL": 0,
+          "NONE": 0
+        },
+        "PARTIAL": {
+          "FULL": 7,
+          "PARTIAL": 0,
+          "NONE": 0
+        },
+        "NONE": {
+          "FULL": 0,
+          "PARTIAL": 0,
+          "NONE": 0
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_ebt_qwen2.5_3b_T1_T4_full_minilm_k6_constrained_s42_ckpt.jsonl",
+      "evaluated_gold_pairs": 14,
+      "gold_distribution": {
+        "PARTIAL": 7,
+        "FULL": 7
+      },
+      "pred_distribution": {
+        "PARTIAL": 14
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "macro_f1": 0.2222,
+        "weighted_f1": 0.3333
+      },
+      "confusion_matrix": {
+        "FULL": {
+          "FULL": 0,
+          "PARTIAL": 7,
+          "NONE": 0
+        },
+        "PARTIAL": {
+          "FULL": 0,
+          "PARTIAL": 7,
+          "NONE": 0
+        },
+        "NONE": {
+          "FULL": 0,
+          "PARTIAL": 0,
+          "NONE": 0
+        }
+      }
+    }
+  ]
+}

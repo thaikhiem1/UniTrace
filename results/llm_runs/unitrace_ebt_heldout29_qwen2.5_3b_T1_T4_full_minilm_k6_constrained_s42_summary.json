@@ -1,0 +1,48 @@
+{
+  "tag": "unitrace_ebt_heldout29_qwen2.5_3b_T1_T4_full_minilm_k6_constrained_s42",
+  "dataset": "ebt",
+  "split": "heldout29",
+  "model": "qwen2.5:3b",
+  "ablation": "T1_T4_full",
+  "retriever": "minilm",
+  "top_k": 6,
+  "num_pairs_evaluated": 174,
+  "constrained_json": true,
+  "seed": 42,
+  "link_metrics": {
+    "tp": 31,
+    "fp": 131,
+    "fn": 6,
+    "precision": 0.1914,
+    "recall": 0.8378,
+    "f1": 0.3116,
+    "f2": 0.5,
+    "mlr": 0.1622,
+    "specificity": 0.0839
+  },
+  "slice_link_metrics": {
+    "tp": 31,
+    "fp": 131,
+    "fn": 0,
+    "precision": 0.1914,
+    "recall": 1.0,
+    "f1": 0.3212,
+    "f2": 0.542,
+    "mlr": 0.0
+  },
+  "head_agreement": 1.0,
+  "operational": {
+    "fasr": 0.9885,
+    "cost_1k": 0.0,
+    "cost_eff": 0.0,
+    "avg_latency_ms": 12148.9
+  },
+  "verdict_counts": {
+    "FULL": 7,
+    "PARTIAL": 155,
+    "NONE": 10
+  },
+  "hitl_triage_count": 7,
+  "gaps_flagged_count": 162,
+  "fallbacks_count": 2
+}
