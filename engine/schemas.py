@@ -27,6 +27,10 @@ class UniTraceRecord(BaseModel):
     confidence_score: float = Field(..., ge=0.0, le=1.0)
     identified_gaps: List[str] = Field(default_factory=list)
     recommended_tests: List[str] = Field(default_factory=list)
+    evidence_quotes: List[str] = Field(
+        default_factory=list,
+        description="Verbatim spans from the test artifact justifying trace_link=True.",
+    )
 
     @field_validator("confidence_score", mode="before")
     @classmethod
@@ -41,6 +45,38 @@ class UniTraceRecord(BaseModel):
         if not self.trace_link:
             return self.coverage_verdict == CoverageVerdict.NONE
         return self.coverage_verdict in (CoverageVerdict.FULL, CoverageVerdict.PARTIAL)
+
+
+class SuiteCoverageRecord(BaseModel):
+    """Suite-level dual-head output evaluating a requirement against all candidate tests jointly."""
+
+    requirement_id: str
+    candidate_test_ids: List[str] = Field(default_factory=list)
+    linked_test_ids: List[str] = Field(default_factory=list)
+    assertion_matrix: List[str] = Field(
+        default_factory=list,
+        description="Mapping from atomic requirement assertions to covering test IDs or MISSING.",
+    )
+    suite_coverage_verdict: CoverageVerdict
+    confidence_score: float = Field(..., ge=0.0, le=1.0)
+    identified_gaps: List[str] = Field(default_factory=list)
+    recommended_tests: List[str] = Field(default_factory=list)
+
+    @field_validator("confidence_score", mode="before")
+    @classmethod
+    def clamp_suite_confidence(cls, v: float) -> float:
+        if isinstance(v, (bool, str)) or not isinstance(v, (int, float)):
+            raise ValueError("confidence_score must be a numeric float/int, not string or bool")
+        val = float(v)
+        return max(0.0, min(1.0, val))
+
+    def invariant_ok(self) -> bool:
+        """Suite invariant: (linked_test_ids == [] <=> NONE) and linked IDs subset of candidates."""
+        if self.candidate_test_ids and not set(self.linked_test_ids).issubset(set(self.candidate_test_ids)):
+            return False
+        if not self.linked_test_ids:
+            return self.suite_coverage_verdict == CoverageVerdict.NONE
+        return self.suite_coverage_verdict in (CoverageVerdict.FULL, CoverageVerdict.PARTIAL)
 
 
 class LinkOnlyRecord(BaseModel):
@@ -85,7 +121,13 @@ class TestArtifact(BaseModel):
     metadata: dict = Field(default_factory=dict)
 
     def full_text(self) -> str:
-        parts = [p for p in [self.title, self.preconditions, self.steps, self.expected] if p]
-        if parts:
+        structured = [p for p in [self.preconditions, self.steps, self.expected] if p]
+        if structured:
+            parts = ([self.title] if self.title else []) + structured
             return "\n".join(parts).strip()
-        return self.raw_text.strip()
+        raw = self.raw_text.strip()
+        if raw:
+            if self.title and self.title.strip() not in raw:
+                return f"{self.title.strip()}\n{raw}"
+            return raw
+        return self.title.strip()

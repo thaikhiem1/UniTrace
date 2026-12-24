@@ -1,0 +1,216 @@
+{
+  "checkpoints": [
+    {
+      "checkpoint": "unitrace_ebt_qwen2.5_1.5b_T1_T4_full_minilm_k6_constrained_s42_ckpt.jsonl",
+      "dataset": "ebt",
+      "num_pairs": 72,
+      "num_positives": 14,
+      "raw_confidence": {
+        "min": 0.85,
+        "max": 0.95,
+        "std": 0.0314,
+        "ece": 0.65,
+        "brier": 0.6158,
+        "roc_auc": 0.5813,
+        "pr_auc": 0.2238
+      },
+      "platt_loro_cv": {
+        "ece": 0.0666,
+        "brier": 0.1562,
+        "roc_auc": 0.4107,
+        "pr_auc": 0.1626,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 12,
+          "fp": 42,
+          "tn": 16,
+          "fn": 2,
+          "precision": 0.2222,
+          "recall": 0.8571,
+          "specificity": 0.2759,
+          "specificity_pct": 27.6,
+          "f1": 0.3529,
+          "f2": 0.5455
+        }
+      },
+      "hybrid_bm25_confidence_loro_cv": {
+        "ece": 0.064,
+        "brier": 0.1474,
+        "roc_auc": 0.6601,
+        "pr_auc": 0.4022,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 12,
+          "fp": 29,
+          "tn": 29,
+          "fn": 2,
+          "precision": 0.2927,
+          "recall": 0.8571,
+          "specificity": 0.5,
+          "specificity_pct": 50.0,
+          "f1": 0.4364,
+          "f2": 0.6186
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_ebt_qwen2.5_3b_T1_T4_full_minilm_k6_constrained_s42_ckpt.jsonl",
+      "dataset": "ebt",
+      "num_pairs": 72,
+      "num_positives": 14,
+      "raw_confidence": {
+        "min": 0.75,
+        "max": 0.95,
+        "std": 0.0456,
+        "ece": 0.6556,
+        "brier": 0.5969,
+        "roc_auc": 0.5345,
+        "pr_auc": 0.201
+      },
+      "platt_loro_cv": {
+        "ece": 0.0596,
+        "brier": 0.159,
+        "roc_auc": 0.3196,
+        "pr_auc": 0.1464,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 8,
+          "fp": 30,
+          "tn": 28,
+          "fn": 6,
+          "precision": 0.2105,
+          "recall": 0.5714,
+          "specificity": 0.4828,
+          "specificity_pct": 48.3,
+          "f1": 0.3077,
+          "f2": 0.4255
+        }
+      },
+      "hybrid_bm25_confidence_loro_cv": {
+        "ece": 0.0536,
+        "brier": 0.1487,
+        "roc_auc": 0.6293,
+        "pr_auc": 0.3977,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 12,
+          "fp": 35,
+          "tn": 23,
+          "fn": 2,
+          "precision": 0.2553,
+          "recall": 0.8571,
+          "specificity": 0.3966,
+          "specificity_pct": 39.7,
+          "f1": 0.3934,
+          "f2": 0.5825
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_easyclinic_qwen2.5_1.5b_T1_T4_full_minilm_k8_constrained_s42_ckpt.jsonl",
+      "dataset": "easyclinic",
+      "num_pairs": 79,
+      "num_positives": 6,
+      "raw_confidence": {
+        "min": 0.85,
+        "max": 0.95,
+        "std": 0.0157,
+        "ece": 0.8715,
+        "brier": 0.8321,
+        "roc_auc": 0.4235,
+        "pr_auc": 0.0668
+      },
+      "platt_loro_cv": {
+        "ece": 0.0011,
+        "brier": 0.0825,
+        "roc_auc": 0.0068,
+        "pr_auc": 0.0759,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 0,
+          "fp": 1,
+          "tn": 72,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.9863,
+          "specificity_pct": 98.6,
+          "f1": 0.0,
+          "f2": 0.0
+        }
+      },
+      "hybrid_bm25_confidence_loro_cv": {
+        "ece": 0.1235,
+        "brier": 0.1453,
+        "roc_auc": 0.0068,
+        "pr_auc": 0.0759,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 0,
+          "fp": 14,
+          "tn": 59,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.8082,
+          "specificity_pct": 80.8,
+          "f1": 0.0,
+          "f2": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "unitrace_libest_qwen2.5_1.5b_T1_T4_full_minilm_k8_constrained_s42_ckpt.jsonl",
+      "dataset": "libest",
+      "num_pairs": 80,
+      "num_positives": 12,
+      "raw_confidence": {
+        "min": 0.85,
+        "max": 0.95,
+        "std": 0.0267,
+        "ece": 0.6544,
+        "brier": 0.6353,
+        "roc_auc": 0.5043,
+        "pr_auc": 0.1505
+      },
+      "platt_loro_cv": {
+        "ece": 0.1546,
+        "brier": 0.1414,
+        "roc_auc": 0.1029,
+        "pr_auc": 0.1034,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 5,
+          "fp": 57,
+          "tn": 11,
+          "fn": 7,
+          "precision": 0.0806,
+          "recall": 0.4167,
+          "specificity": 0.1618,
+          "specificity_pct": 16.2,
+          "f1": 0.1351,
+          "f2": 0.2273
+        }
+      },
+      "hybrid_bm25_confidence_loro_cv": {
+        "ece": 0.2011,
+        "brier": 0.1532,
+        "roc_auc": 0.0907,
+        "pr_auc": 0.0907,
+        "oos_f2_tuned": {
+          "threshold": 0.5,
+          "tp": 0,
+          "fp": 39,
+          "tn": 29,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.4265,
+          "specificity_pct": 42.6,
+          "f1": 0.0,
+          "f2": 0.0
+        }
+      }
+    }
+  ]
+}
