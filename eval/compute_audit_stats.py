@@ -23,9 +23,25 @@ def full_text_req(r: dict) -> str:
     return f"{r['title']}\n{r['text']}".strip() if r.get("title") else r["text"].strip()
 
 
-def full_text_test(t: dict) -> str:
+def full_text_test_legacy(t: dict) -> str:
+    """Pre-fix TestArtifact.full_text() behavior audited in Section VI-A."""
     parts = [p for p in [t.get("title", ""), t.get("preconditions", ""), t.get("steps", ""), t.get("expected", "")] if p]
     return "\n".join(parts).strip() if parts else t["raw_text"].strip()
+
+
+def full_text_test(t: dict) -> str:
+    """Fixed TestArtifact.full_text() preserving full raw_text when structured fields are absent."""
+    structured = [p for p in [t.get("preconditions", ""), t.get("steps", ""), t.get("expected", "")] if p]
+    if structured:
+        parts = ([t["title"]] if t.get("title") else []) + structured
+        return "\n".join(parts).strip()
+    raw = t.get("raw_text", "").strip()
+    title = t.get("title", "").strip()
+    if raw:
+        if title and title not in raw:
+            return f"{title}\n{raw}"
+        return raw
+    return title
 
 
 def compute_metrics(gold: Set[Tuple[str, str]], preds: Set[Tuple[str, str]], universe_size: int) -> Dict[str, object]:
@@ -63,8 +79,8 @@ def mcnemar_exact(keys: List[Tuple[str, str]], gold: Set[Tuple[str, str]], pa: D
     return {"p_value": round(min(1.0, p), 4), "b": b, "c": c}
 
 
-def tfidf_matrix(reqs: List[dict], tests: List[dict]) -> np.ndarray:
-    docs = [tokenize(full_text_req(r)) for r in reqs] + [tokenize(full_text_test(t)) for t in tests]
+def tfidf_matrix(reqs: List[dict], tests: List[dict], text_fn=full_text_test) -> np.ndarray:
+    docs = [tokenize(full_text_req(r)) for r in reqs] + [tokenize(text_fn(t)) for t in tests]
     n_docs = len(docs)
     df = Counter(tok for d in docs for tok in set(d))
     vocab = sorted(df.keys())
@@ -80,8 +96,8 @@ def tfidf_matrix(reqs: List[dict], tests: List[dict]) -> np.ndarray:
     return mat_x[: len(reqs)] @ mat_x[len(reqs) :].T
 
 
-def bm25_matrix(reqs: List[dict], tests: List[dict]) -> np.ndarray:
-    corpus = [tokenize(full_text_test(t)) for t in tests]
+def bm25_matrix(reqs: List[dict], tests: List[dict], text_fn=full_text_test) -> np.ndarray:
+    corpus = [tokenize(text_fn(t)) for t in tests]
     n_t = len(corpus)
     dl = np.array([len(d) for d in corpus], dtype=np.float64)
     avgdl = float(dl.mean())
@@ -99,30 +115,49 @@ def bm25_matrix(reqs: List[dict], tests: List[dict]) -> np.ndarray:
     return mat
 
 
+def _best_f2_full_matrix(reqs: List[dict], tests: List[dict], gold: Set[Tuple[str, str]], mat: np.ndarray) -> Dict[str, object]:
+    flat = np.sort(np.unique(mat.ravel()))
+    thresholds = np.quantile(flat, np.linspace(0.5, 0.995, 80)) if len(flat) > 80 else flat
+    best = None
+    for thr in thresholds:
+        if thr <= 0.0:
+            continue
+        preds = {(reqs[i]["id"], tests[j]["id"]) for i in range(len(reqs)) for j in range(len(tests)) if mat[i, j] >= thr}
+        m = compute_metrics(gold, preds, len(reqs) * len(tests))
+        if best is None or m["f2"] > best["f2"]:
+            best = {"threshold": round(float(thr), 4), **m}
+    return best or compute_metrics(gold, set(), len(reqs) * len(tests))
+
+
 def main():
     cache = json.loads(Path("data/processed/shortlists_cache.json").read_text(encoding="utf-8"))
 
-    # 1. Compute R@6 across all 3 benchmarks for Table II + parser full_text audit
+    # 1. Compute R@6 across all 3 benchmarks for Table II + before/after parser fix audit
     recall_at_6: Dict[str, Dict[str, float]] = {}
     parser_audit: Dict[str, Dict[str, object]] = {}
+    parser_fix_comparison: Dict[str, Dict[str, object]] = {}
     mats_cache: Dict[str, Tuple[List[dict], List[dict], Set[Tuple[str, str]], np.ndarray, np.ndarray]] = {}
 
     for ds in ("ebt", "easyclinic", "libest"):
         reqs = [json.loads(l) for l in Path(f"data/processed/{ds}/requirements.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
         tests = [json.loads(l) for l in Path(f"data/processed/{ds}/tests.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
         gold = {(g["requirement_id"], g["test_id"]) for g in map(json.loads, Path(f"data/processed/{ds}/gold_links.jsonl").read_text(encoding="utf-8").splitlines()) if g}
-        mb = bm25_matrix(reqs, tests)
-        mt = tfidf_matrix(reqs, tests)
-        mats_cache[ds] = (reqs, tests, gold, mb, mt)
+        mb_leg = bm25_matrix(reqs, tests, text_fn=full_text_test_legacy)
+        mt_leg = tfidf_matrix(reqs, tests, text_fn=full_text_test_legacy)
+        mb_fix = bm25_matrix(reqs, tests, text_fn=full_text_test)
+        mt_fix = tfidf_matrix(reqs, tests, text_fn=full_text_test)
+        mats_cache[ds] = (reqs, tests, gold, mb_fix, mt_fix)
 
-        r6_bm = len(gold & {(reqs[i]["id"], tests[j]["id"]) for i in range(len(reqs)) for j in np.argsort(-mb[i])[:6]}) / len(gold)
-        r6_tf = len(gold & {(reqs[i]["id"], tests[j]["id"]) for i in range(len(reqs)) for j in np.argsort(-mt[i])[:6]}) / len(gold)
+        r6_bm_leg = len(gold & {(reqs[i]["id"], tests[j]["id"]) for i in range(len(reqs)) for j in np.argsort(-mb_leg[i])[:6]}) / len(gold)
+        r6_tf_leg = len(gold & {(reqs[i]["id"], tests[j]["id"]) for i in range(len(reqs)) for j in np.argsort(-mt_leg[i])[:6]}) / len(gold)
+        r6_bm_fix = len(gold & {(reqs[i]["id"], tests[j]["id"]) for i in range(len(reqs)) for j in np.argsort(-mb_fix[i])[:6]}) / len(gold)
+        r6_tf_fix = len(gold & {(reqs[i]["id"], tests[j]["id"]) for i in range(len(reqs)) for j in np.argsort(-mt_fix[i])[:6]}) / len(gold)
         sl_m = cache[ds]["minilm"]
         r6_ml = len(gold & {(r["id"], tid) for r in reqs for tid in sl_m[r["id"]][:6]}) / len(gold)
         recall_at_6[ds] = {
-            "BM25": round(r6_bm, 4),
-            "VSM-TF-IDF": round(r6_tf, 4),
-            "Dense": round(r6_ml, 4),
+            "BM25": round(r6_bm_fix, 4),
+            "VSM-TF-IDF": round(r6_tf_fix, 4),
+            "Dense_cached": round(r6_ml, 4),
         }
 
         title_only = sum(1 for t in tests if t.get("title") and not (t.get("preconditions") or t.get("steps") or t.get("expected")))
@@ -131,10 +166,26 @@ def main():
             "title_only_tests": title_only,
             "avg_full_text_chars": sum(len(full_text_test(t)) for t in tests) // len(tests),
             "avg_raw_text_chars": sum(len(t["raw_text"]) for t in tests) // len(tests),
-            "zero_score_pct": round(float(np.mean(mb == 0)) * 100.0, 2),
-            "zero_score_pairs": int(np.sum(mb == 0)),
-            "nonzero_pairs": int(np.sum(mb > 0)),
-            "total_pairs": int(mb.size),
+            "zero_score_pct": round(float(np.mean(mb_fix == 0)) * 100.0, 2),
+            "zero_score_pairs": int(np.sum(mb_fix == 0)),
+            "nonzero_pairs": int(np.sum(mb_fix > 0)),
+            "total_pairs": int(mb_fix.size),
+        }
+        parser_fix_comparison[ds] = {
+            "before_fix": {
+                "avg_full_text_chars": sum(len(full_text_test_legacy(t)) for t in tests) // len(tests),
+                "zero_score_pct": round(float(np.mean(mb_leg == 0)) * 100.0, 2),
+                "bm25_r6": round(r6_bm_leg, 4),
+                "tfidf_r6": round(r6_tf_leg, 4),
+                "bm25_best_f2": _best_f2_full_matrix(reqs, tests, gold, mb_leg),
+            },
+            "after_fix": {
+                "avg_full_text_chars": sum(len(full_text_test(t)) for t in tests) // len(tests),
+                "zero_score_pct": round(float(np.mean(mb_fix == 0)) * 100.0, 2),
+                "bm25_r6": round(r6_bm_fix, 4),
+                "tfidf_r6": round(r6_tf_fix, 4),
+                "bm25_best_f2": _best_f2_full_matrix(reqs, tests, gold, mb_fix),
+            },
         }
 
     # 2. EBT slice n=72 exact universe & out-of-sample thresholds tuned ONLY on remaining 29 reqs
@@ -174,6 +225,32 @@ def main():
         slice_ir[mkey] = {
             "oos_29req_threshold": {"threshold": round(thr_oos, 4), **compute_metrics(gold12, preds12_oos, 72)},
             "slice_oracle_threshold": best_or,
+        }
+
+    # 2b. Held-out 29-req EBT slice (n=174) baselines with thresholds tuned strictly on dev12
+    set174 = {(r["id"], tid) for r in reqs29 for tid in sl_minilm[r["id"]][:6]}
+    heldout_gold_in_slice = set174 & gold29
+    heldout_ir = {}
+    for mkey, mat in [("BM25", mb_ebt), ("VSM-TF-IDF", mt_ebt)]:
+        thrs12 = sorted(set(float(mat[i, t_idx[tid]]) for i in range(12) for tid in sl_minilm[reqs12[i]["id"]][:6] if mat[i, t_idx[tid]] > 0))
+        best12 = None
+        for thr in thrs12:
+            preds12 = {(reqs12[i]["id"], tid) for i in range(12) for tid in sl_minilm[reqs12[i]["id"]][:6] if mat[i, t_idx[tid]] >= thr}
+            m12 = compute_metrics(gold12, preds12, 72)
+            if best12 is None or m12["f2"] > best12[0]:
+                best12 = (m12["f2"], thr)
+        thr_dev = best12[1]
+        preds29_oos = {
+            (e_reqs[i]["id"], tid)
+            for i in range(12, len(e_reqs))
+            for tid in sl_minilm[e_reqs[i]["id"]][:6]
+            if mat[i, t_idx[tid]] >= thr_dev
+        }
+        heldout_ir[mkey] = {
+            "oos_dev12_threshold": {
+                "threshold": round(thr_dev, 4),
+                **compute_metrics(heldout_gold_in_slice, preds29_oos, len(set174)),
+            }
         }
 
     # 3. Load LLM checkpoints: predictions, tokens, latency, predicted rollup vs gold-only rollup, gold gaps vs FP gaps
@@ -287,10 +364,20 @@ def main():
     out = {
         "recall_at_6": recall_at_6,
         "parser_audit": parser_audit,
+        "parser_fix_comparison": parser_fix_comparison,
         "ebt_full_r6": {
             "covered_gold": len(e_gold & top6_all),
             "total_gold": len(e_gold),
             "recall_at_6": full_ebt_r6,
+        },
+        "heldout_n174": {
+            "num_requirements": len(reqs29),
+            "total_pairs": len(set174),
+            "gold_links_in_slice": len(heldout_gold_in_slice),
+            "total_gold_links_in_reqs29": len(gold29),
+            "negatives": len(set174) - len(heldout_gold_in_slice),
+            "all_true": compute_metrics(heldout_gold_in_slice, set174, len(set174)),
+            "ir_on_heldout": heldout_ir,
         },
         "slice_n72": {
             "gold_links": len(gold12),
