@@ -9,20 +9,56 @@ Official source code, normalized datasets, saved LLM JSONL checkpoints, and audi
 
 ---
 
-## Repository Structure
-- `data/parsers.py`: Stage 1 parsers normalizing EBT, EasyClinic, and LibEST into JSONL (`data/processed/`).
-- `data/processed/`: Pre-parsed `ebt`, `easyclinic`, `libest` datasets, cached MiniLM shortlists (`shortlists_cache.json`), `ebt_degraded_coverage_bench.jsonl`, and EBT coverage ground truth artifacts (`ebt_coverage_ground_truth.csv`, `ebt_coverage_annotation_guide_vi.md`).
-- `prompts/harness.py`: Modular four-tier prompt harness (`T1_base` to `T1_T4_full`) and decoupled 2-pass prompts.
-- `engine/schemas.py`: Typed Pydantic schemas, Eq. (2) consistency invariant (`trace_link == False <=> coverage_verdict == NONE`), and fixed `TestArtifact.full_text()` preserving unstructured `raw_text` bodies.
-- `engine/retriever.py`: Stage 2 lexical (`BM25`, `VSM-TF-IDF`, `VSM-LSI`) and dense (`all-MiniLM-L6-v2`) retrievers.
-- `engine/llm_client.py`: Local Ollama / API inference client with strict JSON validation, 1-retry repair, token, and latency logging.
-- `eval/run_ir_baselines.py`: Recomputes Table II classical IR baselines (`BM25`, `VSM-TF-IDF`, `VSM-LSI`) and `Recall@K`.
-- `eval/run_tracebert_and_dense.py`: Recomputes Table II `all-MiniLM-L6-v2` retrieval and 3-fold `bert-base-uncased` cross-encoder baselines.
-- `eval/run_local_llm_suite.py`: Runs local Ollama LLM experiments (`T1_base`, `decoupled`, `unitrace`, `ebt_degraded`) with JSONL checkpointing across `dev12` and `heldout29` splits (`--split`).
-- `eval/compute_audit_stats.py`: Recomputes `results/paper_audit_stats.json` (Tables I–IV stats, before/after parser fix audit, `heldout29` `n=174` OOS IR & LLM stats, McNemar exact tests, rollups, paired `EBT-Degraded` transitions).
-- `eval/evaluate_coverage_ground_truth.py`: Computes inter-annotator agreement (Cohen's $\kappa$) and scores LLM coverage verdicts against human-adjudicated labels.
-- `results/`: Saved baseline JSON results, audit stats, and per-pair LLM checkpoints (`results/llm_runs/*_ckpt.jsonl`).
-- `tests/test_unitrace_core.py`: Unit & regression tests for consistency invariant, parser full-text handling, disjoint EBT splits, and coverage ground-truth scoring.
+## Repository Structure & Algorithm Mapping
+
+```text
+UniTrace/
+├── data/
+│   ├── parsers.py                          # Stage 1: parse EBT, EasyClinic, LibEST -> JSONL
+│   └── processed/
+│       ├── ebt/                            # 41 reqs, 25 tests, 51 gold links
+│       ├── easyclinic/                     # 30 reqs, 63 tests, 63 gold links
+│       ├── libest/                         # 52 reqs, 21 tests, 352 gold links
+│       ├── shortlists_cache.json           # Cached MiniLM/BM25 shortlists
+│       ├── ebt_degraded_coverage_bench.jsonl   # Paired original vs. degraded tests (n = 51)
+│       ├── ebt_coverage_ground_truth.csv   # Dual human-annotated Head-2 ground truth (n = 51)
+│       ├── coverage_annotation_template.csv
+│       └── ebt_coverage_annotation_guide_vi.md
+├── engine/
+│   ├── schemas.py                          # Typed Pydantic output, Eq. (2) invariant, TestArtifact.full_text()
+│   ├── retriever.py                        # Stage 2: BM25, VSM-TF-IDF, VSM-LSI, Dense (all-MiniLM-L6-v2)
+│   ├── llm_client.py                       # Stage 4: Ollama/API JSON inference, 1-retry repair, token/latency logs
+│   └── pipeline.py                         # Algorithm 1: run_unitrace_pipeline() & run_decoupled_baseline()
+├── prompts/
+│   └── harness.py                          # Stage 3: Modular 4-tier prompt harness (T1–T4) & decoupled prompts
+├── eval/
+│   ├── metrics.py                          # Precision, Recall, F1/F2, MLR, Recall@K, HA, Cohen's kappa
+│   ├── run_ir_baselines.py                 # Recompute Table II classical IR baselines & Recall@K
+│   ├── run_tracebert_and_dense.py          # Recompute Table II MiniLM & 3-fold BERT cross-encoder
+│   ├── run_local_llm_suite.py              # Recompute Tables III–IV & heldout29 via local Ollama
+│   ├── run_unitrace.py                     # CLI runner for single dataset/ablation runs (Algorithm 1)
+│   ├── create_coverage_benchmark.py        # Generate annotation template & EBT-Degraded benchmark
+│   ├── compute_audit_stats.py              # Aggregate results/paper_audit_stats.json (Tables I–IV, McNemar, rollup)
+│   └── evaluate_coverage_ground_truth.py   # Compute annotator kappa & Head-2 accuracy/Macro-F1 vs. human GT
+├── results/
+│   ├── ir_and_retrieval_results.json       # Saved Table II classical IR results
+│   ├── dense_and_tracebert_results.json    # Saved Table II MiniLM & BERT cross-encoder results
+│   ├── paper_audit_stats.json              # Verified summary metrics matching paper Tables I–IV & text
+│   ├── coverage_ground_truth_eval.json     # Human GT agreement & per-checkpoint Head-2 scores
+│   └── llm_runs/                           # Per-pair JSONL checkpoints & summaries for EBT experiments
+└── tests/
+    └── test_unitrace_core.py               # Unit & regression tests (invariant, parser, splits, coverage GT)
+```
+
+### Algorithm 1 Pipeline Mapping (Paper → Code)
+
+| Pipeline Stage | Module / Entry Point | Core Responsibility |
+| :--- | :--- | :--- |
+| **Stage 1: Artifact Parsing** | `data/parsers.py`, `engine/schemas.py` (`TestArtifact.full_text`) | Normalize requirements/tests (`Pre`/`Steps`/`Post` + unstructured `raw_text`) |
+| **Stage 2: Adaptive Shortlisting** | `engine/retriever.py` (`build_retriever`, `retrieve_topk`) | Lexical (`BM25`, `TF-IDF`, `LSI`) & Dense (`all-MiniLM-L6-v2`) Top-$K$ candidates |
+| **Stage 3: 4-Tier Prompt Harness** | `prompts/harness.py` (`build_unitrace_prompt`, `AblationConfig`) | Assemble T1 (Typed Schema), T2 (Role), T3 (Domain Rules), T4 (2-Shot + CoT) |
+| **Stage 4: Constrained Inference** | `engine/llm_client.py` (`LLMClient.infer_structured`) | Single-pass LLM call, Pydantic validation, Eq. (2) check (`L=False <=> C=NONE`), 1-retry repair |
+| **Stage 5: RTM, Triage & Rollup** | `engine/pipeline.py` (`run_unitrace_pipeline`) | Build `rtm_records`, HITL band (`[0.4, 0.7]`), `gaps_registry`, and requirement-level rollup |
 
 ---
 
