@@ -6,6 +6,10 @@ __pycache__/
 data/raw/
 *.pdf
 *.docx
+*.tex
+*.aux
+*.log
+*.out
 Bien_Ban_*
 Huong_Dan_*
 Kich_Ban_*
